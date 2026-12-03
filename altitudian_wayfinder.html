@@ -154,6 +154,14 @@
     }
 
     /* Glass Panels */
+    .glass-nav {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
     .glass-panel {
       background: var(--glass-bg);
       backdrop-filter: blur(18px) saturate(140%);
@@ -411,18 +419,18 @@
   <!-- =====================================================================
        FULL-BLEED INTERACTIVE LEAFLET MAP CANVAS
        ===================================================================== -->
-  <div id="map" aria-label="Altitudian Wayfinder Global Trail Map"></div>
+  <div id="map" aria-label="Altitudian Wayfinder Interactive Map"></div>
 
   <!-- Hidden File Input for Quick GPX/KML Import -->
   <input id="global-gpx-input" type="file" accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml,text/xml" class="hidden" />
 
   <!-- =====================================================================
-       1. FLOATING FROSTED TOP NAVIGATION BAR
+       1. FULL-WIDTH FLUSH FROSTED GLASS TOP NAVIGATION BAR
        ===================================================================== -->
-  <header class="fixed top-3 left-3 right-3 z-30 pointer-events-none">
-    <div class="glass-panel pointer-events-auto rounded-2xl px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+  <header class="glass-nav fixed top-0 left-0 right-0 z-30">
+    <div class="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Left: Sidebar Toggle + Brand Emblem + Wordmark + Badge -->
-      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <button
           id="btn-toggle-sidebar-nav"
           type="button"
@@ -436,32 +444,32 @@
         </button>
 
         <a href="./index.html" class="flex items-center gap-2.5 group shrink-0 focus:outline-none">
-          <span class="nav-emblem-plate w-8 h-8 rounded-xl flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
-            <svg class="w-6 h-6" aria-hidden="true"><use href="#altitudian-emblem"></use></svg>
+          <span class="nav-emblem-plate w-9 h-9 rounded-xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <svg class="w-7 h-7" aria-hidden="true"><use href="#altitudian-emblem"></use></svg>
           </span>
-          <span class="text-base font-semibold tracking-tight text-t-primary">Altitudian</span>
+          <span class="text-lg font-semibold tracking-tight text-t-primary">Altitudian</span>
         </a>
 
-        <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full glass-pill text-[11px] font-medium truncate">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full glass-pill text-[11px] font-medium tracking-wide truncate">
           Wayfinder
         </span>
       </div>
 
       <!-- Center: Site Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-6 text-xs font-medium">
-        <a href="./index.html" class="text-t-secondary hover:text-t-accent transition-colors py-1.5">Home</a>
-        <a href="./wayfinder.html" aria-current="page" class="text-t-accent font-semibold py-1.5 border-b-2 border-[#52B79B]">Wayfinder</a>
-        <a href="./waypoints.html" class="text-t-secondary hover:text-t-accent transition-colors py-1.5">Waypoints</a>
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium">
+        <a href="./index.html" class="text-t-secondary hover:text-t-accent transition-colors py-2">Home</a>
+        <a href="./wayfinder.html" aria-current="page" class="text-t-accent font-semibold py-2 relative after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[#52B79B]">Wayfinder</a>
+        <a href="./altitudian_waypoints.html" class="text-t-secondary hover:text-t-accent transition-colors py-2">Waypoints</a>
       </nav>
 
       <!-- Right: Action Buttons -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-2">
         <button
           id="btn-add-trail"
           type="button"
-          class="glass-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer"
+          class="glass-btn-primary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
           </svg>
           <span class="hidden sm:inline">Add Trail</span>
@@ -471,24 +479,24 @@
           id="btn-import-gpx"
           type="button"
           title="Import GPX or KML route"
-          class="glass-btn-secondary inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer"
+          class="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5 text-t-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
           </svg>
-          <span class="hidden lg:inline">Import GPX/KML</span>
+          <span class="hidden xl:inline">Import GPX/KML</span>
         </button>
 
         <button
           id="btn-open-backup"
           type="button"
           title="Backup & Restore JSON"
-          class="glass-btn-secondary hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer"
+          class="glass-btn-secondary hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5 text-t-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375" />
+          <svg class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
           </svg>
-          <span class="hidden lg:inline">Backup</span>
+          <span class="hidden md:inline">Backup</span>
         </button>
 
         <!-- Dark / Light Glass Theme Toggle -->
@@ -497,15 +505,15 @@
           type="button"
           aria-label="Toggle Dark and Light Glass theme"
           title="Switch Dark / Light Glass"
-          class="glass-btn-secondary inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium cursor-pointer"
+          class="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium cursor-pointer"
         >
-          <svg id="theme-icon-sun" class="w-3.5 h-3.5 text-t-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="theme-icon-sun" class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
           </svg>
-          <svg id="theme-icon-moon" class="w-3.5 h-3.5 text-t-accent hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="theme-icon-moon" class="w-4 h-4 text-t-accent hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
           </svg>
-          <span id="theme-label" class="hidden md:inline">Light</span>
+          <span id="theme-label" class="hidden xl:inline">Light Glass</span>
         </button>
       </div>
     </div>
@@ -517,14 +525,14 @@
   <aside
     id="left-sidebar"
     aria-label="Trails Directory and Filters"
-    class="sidebar-panel fixed top-20 bottom-3 left-3 z-20 w-[calc(100vw-24px)] sm:w-[360px] flex flex-col glass-panel rounded-2xl overflow-hidden select-text"
+    class="sidebar-panel fixed top-[76px] bottom-3 left-3 z-20 w-[calc(100vw-24px)] sm:w-[360px] flex flex-col glass-panel rounded-2xl overflow-hidden select-text"
   >
     <!-- Quick Stats Strip -->
     <div class="px-4 pt-3.5 pb-3 border-b border-t-divider shrink-0">
       <div class="flex items-center justify-between mb-2.5">
         <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-t-accent">Global Trail Network</span>
         <div class="flex items-center gap-1.5">
-          <a href="./waypoints.html" class="xl:hidden text-[11px] text-t-accent hover:underline">Waypoints →</a>
+          <a href="./altitudian_waypoints.html" class="lg:hidden text-[11px] text-t-accent hover:underline">Waypoints →</a>
           <button
             id="btn-close-sidebar"
             type="button"
@@ -624,7 +632,7 @@
     id="btn-expand-sidebar"
     type="button"
     aria-label="Open trail list sidebar"
-    class="hidden fixed top-20 left-3 z-20 glass-panel px-3 py-2.5 rounded-xl text-xs font-medium text-t-primary inline-flex items-center gap-2 hover:border-[var(--glass-border-hover)] cursor-pointer"
+    class="hidden fixed top-[76px] left-3 z-20 glass-panel px-3 py-2.5 rounded-xl text-xs font-medium text-t-primary inline-flex items-center gap-2 hover:border-[var(--glass-border-hover)] cursor-pointer"
   >
     <svg class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -635,7 +643,7 @@
   <!-- =====================================================================
        3. FLOATING GLASS MAP CONTROLS (TOP-RIGHT)
        ===================================================================== -->
-  <div class="fixed top-20 right-3 z-20 flex flex-col items-end gap-2.5 pointer-events-none">
+  <div class="fixed top-[76px] right-3 z-20 flex flex-col items-end gap-2.5 pointer-events-none">
     <!-- Basemap Layer Switcher -->
     <div class="glass-panel pointer-events-auto rounded-2xl p-1.5 flex items-center gap-1" role="group" aria-label="Basemap Layer Switcher">
       <button type="button" data-basemap="topo" class="basemap-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium transition-all cursor-pointer">
@@ -695,7 +703,7 @@
       <div class="flex flex-wrap items-center gap-1.5">
         <a
           id="drawer-journal-link"
-          href="./waypoints.html"
+          href="./altitudian_waypoints.html"
           class="glass-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium"
         >
           <span>Read in Waypoints</span>
@@ -936,7 +944,7 @@
             </div>
             <div>
               <label for="f-journal" class="block text-xs font-medium text-t-secondary mb-1">Waypoints Entry URL</label>
-              <input id="f-journal" type="text" value="./waypoints.html" class="glass-input w-full px-3 py-2 rounded-xl text-sm" />
+              <input id="f-journal" type="text" value="./altitudian_waypoints.html" class="glass-input w-full px-3 py-2 rounded-xl text-sm" />
             </div>
           </div>
 
@@ -1039,7 +1047,7 @@
   <!-- =====================================================================
        TOAST CONTAINER
        ===================================================================== -->
-  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-[76px] left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none"></div>
 
   <!-- Leaflet.js 1.9.4 JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -1209,7 +1217,7 @@
             distance: 4.2,
             elevationGain: 480,
             maxAltitude: 3422,
-            journalUrl: './waypoints.html',
+            journalUrl: './altitudian_waypoints.html',
             description:
               'Classic Central Mountain Range alpine ridge climbing steeply from Xiaofengkou through dwarf bamboo slopes past the microwave reflector plate to the highest peak of the Hehuanshan massif.',
             track: buildSmoothTrack(
@@ -1250,7 +1258,7 @@
             distance: 5.4,
             elevationGain: 590,
             maxAltitude: 1407,
-            journalUrl: './waypoints.html',
+            journalUrl: './altitudian_waypoints.html',
             description:
               'Renowned Miaoli Xiao Baiyue loop ascending through bamboo groves, maple leaf corridors, and historic stone gates to sweeping views of the Holy Ridge (聖稜線).',
             track: buildSmoothTrack(
@@ -1293,7 +1301,7 @@
             distance: 12.6,
             elevationGain: 520,
             maxAltitude: 2280,
-            journalUrl: './waypoints.html',
+            journalUrl: './altitudian_waypoints.html',
             description:
               'Historic Tsou hunting path and Japanese-era Shuishan logging railway corridor winding through misty cedar forests and weathered timber trestle bridges before dropping steeply toward Tefuye.',
             track: buildSmoothTrack(
@@ -1335,7 +1343,7 @@
             distance: 21.8,
             elevationGain: 1380,
             maxAltitude: 3952,
-            journalUrl: './waypoints.html',
+            journalUrl: './altitudian_waypoints.html',
             description:
               'East Asia\'s highest peak. Traverses 8.5 km of dramatic slate cliffs and hemlock forest from Tataka Saddle to Paiyun Lodge before a steep chain-assisted final ascent to the 3,952m summit.',
             track: buildSmoothTrack(
@@ -1380,7 +1388,7 @@
             distance: 15.8,
             elevationGain: 680,
             maxAltitude: 2926,
-            journalUrl: './waypoints.html',
+            journalUrl: './altitudian_waypoints.html',
             description:
               'Luzon\'s highest peak and the Philippines\' third highest mountain. Ascends gently from Babadak Ranger Station through mossy pine and oak cloud forest before opening onto rolling dwarf bamboo grasslands famous for its sunrise sea of clouds.',
             track: buildSmoothTrack(
@@ -1422,7 +1430,7 @@
             distance: 28.4,
             elevationGain: 1850,
             maxAltitude: 2954,
-            journalUrl: './waypoints.html',
+            journalUrl: './altitudian_waypoints.html',
             description:
               'The highest mountain in the Philippines. Climbs from montane rainforest through Tinikaran campsites across dramatic volcanic sulfur vents and the exposed Boulders Face to the crater lake and 2,954m summit.',
             track: buildSmoothTrack(
@@ -1497,8 +1505,10 @@
           guideRequired: Boolean(t.guideRequired),
           localGrade: t.localGrade || '',
           journalUrl:
-            !t.journalUrl || t.journalUrl === './expedition-journal.html'
-              ? './waypoints.html'
+            !t.journalUrl ||
+            t.journalUrl === './expedition-journal.html' ||
+            t.journalUrl === './waypoints.html'
+              ? './altitudian_waypoints.html'
               : t.journalUrl,
         };
       }
@@ -1603,7 +1613,7 @@
         const isLight = getTheme() === 'light';
         document.getElementById('theme-icon-sun').classList.toggle('hidden', isLight);
         document.getElementById('theme-icon-moon').classList.toggle('hidden', !isLight);
-        document.getElementById('theme-label').textContent = isLight ? 'Dark' : 'Light';
+        document.getElementById('theme-label').textContent = isLight ? 'Dark Glass' : 'Light Glass';
       }
 
       function toggleTheme() {
@@ -2185,7 +2195,7 @@
 
         document.getElementById('drawer-title').textContent = trail.name;
         document.getElementById('drawer-zh').textContent = nativeName;
-        document.getElementById('drawer-journal-link').href = trail.journalUrl || './waypoints.html';
+        document.getElementById('drawer-journal-link').href = trail.journalUrl || './altitudian_waypoints.html';
         document.getElementById('drawer-description').textContent = trail.description || '';
 
         // Metrics Strip
@@ -2733,7 +2743,7 @@ ${trkptsXml}
           document.getElementById('f-distance').value = t.distance ?? '';
           document.getElementById('f-gain').value = t.elevationGain ?? '';
           document.getElementById('f-max-alt').value = t.maxAltitude ?? '';
-          document.getElementById('f-journal').value = t.journalUrl || './waypoints.html';
+          document.getElementById('f-journal').value = t.journalUrl || './altitudian_waypoints.html';
           document.getElementById('f-desc').value = t.description || '';
           state.draftTrack = Array.isArray(t.track) ? t.track : null;
           document.getElementById('modal-gpx-status').textContent = state.draftTrack
@@ -2835,7 +2845,7 @@ ${trkptsXml}
           distance: parseFloat(document.getElementById('f-distance').value) || 0,
           elevationGain: gain,
           maxAltitude: maxAlt,
-          journalUrl: document.getElementById('f-journal').value.trim() || './waypoints.html',
+          journalUrl: document.getElementById('f-journal').value.trim() || './altitudian_waypoints.html',
           description: document.getElementById('f-desc').value.trim(),
           track,
           waypoints,
