@@ -1,32 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth" data-theme="dark">
+<html lang="en" class="scroll-smooth" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Altitudian — Waypoints</title>
   <meta name="description" content="Altitudian Waypoints — A local-first multi-country hiking journal with GPX elevation profiles, country & series tracking, local trail grades, and interactive expedition logs." />
 
-  <!-- Initialize saved glass theme before first paint (synced with index.html) -->
+  <!-- Initialize saved glass theme before first paint (defaults to Light Glass, synced with index.html) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('altitudian-glass-theme') || localStorage.getItem('altitudian_theme');
-        if (saved === 'light' || saved === 'dark') {
+        if (saved === 'dark' || saved === 'light') {
           document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (e) {
-        // Default safely to dark alpine glass
+        document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
 
-  <!-- Inline Data-URI SVG Favicon matching the exact Altitudian emblem -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15%25' y1='88%25' x2='85%25' y2='12%25'%3E%3Cstop offset='0%25' stop-color='%231E4D40'/%3E%3Cstop offset='50%25' stop-color='%23337161'/%3E%3Cstop offset='100%25' stop-color='%234A9380'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='11.5' stroke-linecap='round'%3E%3Cpath d='M 28 100 A 72 72 0 0 1 172 100'/%3E%3Cpath d='M 51 100 A 49 49 0 0 1 149 100'/%3E%3Cpath d='M 74 100 A 26 26 0 0 1 126 100'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Ccircle cx='30.8' cy='119.8' r='5.8'/%3E%3Ccircle cx='39.2' cy='138.6' r='5.8'/%3E%3Ccircle cx='52.7' cy='154.2' r='5.8'/%3E%3Ccircle cx='69.9' cy='165.4' r='5.8'/%3E%3Ccircle cx='89.7' cy='171.3' r='5.8'/%3E%3Ccircle cx='110.3' cy='171.3' r='5.8'/%3E%3Ccircle cx='130.1' cy='165.4' r='5.8'/%3E%3Ccircle cx='147.3' cy='154.2' r='5.8'/%3E%3Ccircle cx='160.8' cy='138.6' r='5.8'/%3E%3Ccircle cx='169.2' cy='119.8' r='5.8'/%3E%3Ccircle cx='54.9' cy='119.1' r='5.8'/%3E%3Ccircle cx='68.4' cy='137.4' r='5.8'/%3E%3Ccircle cx='88.6' cy='147.7' r='5.8'/%3E%3Ccircle cx='111.4' cy='147.7' r='5.8'/%3E%3Ccircle cx='131.6' cy='137.4' r='5.8'/%3E%3Ccircle cx='145.1' cy='119.1' r='5.8'/%3E%3Ccircle cx='80.0' cy='119.1' r='5.8'/%3E%3Ccircle cx='100.0' cy='127.2' r='5.8'/%3E%3Ccircle cx='120.0' cy='119.1' r='5.8'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Inline Data-URI SVG Favicon matching the Official 2026 3-Ridgeline Altitudian Symbol -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130'%3E%3Cdefs%3E%3ClinearGradient id='n' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2325415B'/%3E%3Cstop offset='50%25' stop-color='%23192D40'/%3E%3Cstop offset='100%25' stop-color='%23101E2C'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%239EB1C2'/%3E%3Cstop offset='50%25' stop-color='%238398AB'/%3E%3Cstop offset='100%25' stop-color='%23647B90'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23n)' d='M 18 86 C 72 68, 114 14, 152 14 C 184 14, 200 50, 224 72 C 198 58, 180 30, 152 30 C 118 30, 76 76, 18 86 Z'/%3E%3Cpath fill='url(%23b)' d='M 10 102 C 68 88, 118 42, 156 42 C 184 42, 202 72, 222 90 C 198 78, 180 56, 156 56 C 122 56, 72 96, 10 102 Z'/%3E%3Cpath fill='url(%23n)' d='M 52 108 C 98 100, 126 70, 158 70 C 184 70, 204 92, 226 106 C 202 98, 182 84, 158 84 C 128 84, 100 106, 52 108 Z'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter + Noto Sans TC -->
+  <!-- Google Fonts: Comfortaa (700) strictly for Brand Wordmark + Inter & Noto Sans TC for UI/Body -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,6 +38,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'Noto Sans TC', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            brand: ['Comfortaa', 'Inter', 'sans-serif'],
           },
         },
       },
@@ -44,98 +47,101 @@
 
   <style>
     /* =====================================================================
-       ALTITUDIAN GLASSMORPHISM DESIGN TOKENS
-       Dark Alpine Glass (#060D0B) & Light Frost Glass (#F2F7F5)
+       ALTITUDIAN 2026 OFFICIAL COLOR PALETTE & GLASSMORPHISM TOKENS
+       Summit Navy (#192D40) · Alpine Blue (#8398AB) · Glacier White (#F3F5F6)
+       Default: Light Glass | Toggleable: Dark Glass (#0A131C)
        ===================================================================== */
     :root,
-    [data-theme="dark"] {
-      --bg-canvas: #060D0B;
-      --bg-overlay: rgba(4, 10, 8, 0.80);
-
-      --text-primary: #F2F7F5;
-      --text-secondary: #9EB3AC;
-      --text-muted: #6C857D;
-      --text-accent: #4AA995;
-      --text-accent-bright: #7EE0CA;
-
-      --glass-bg: rgba(255, 255, 255, 0.048);
-      --glass-bg-strong: rgba(15, 28, 24, 0.72);
-      --glass-bg-modal: rgba(10, 20, 17, 0.88);
-      --glass-bg-hover: rgba(255, 255, 255, 0.085);
-      --glass-nav-bg: rgba(6, 13, 11, 0.72);
-      --glass-input-bg: rgba(255, 255, 255, 0.055);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-border-hover: rgba(74, 169, 149, 0.48);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      --glass-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.58);
-      --glass-shadow-hover: 0 22px 44px -14px rgba(0, 0, 0, 0.68), 0 0 32px -8px rgba(46, 125, 107, 0.35);
-
-      --pill-bg: rgba(46, 125, 107, 0.18);
-      --pill-border: rgba(74, 169, 149, 0.34);
-      --pill-active-bg: linear-gradient(135deg, rgba(46, 125, 107, 0.92), rgba(74, 169, 149, 0.88));
-      --pill-active-text: #F4FBF8;
-
-      --btn-primary-bg: linear-gradient(135deg, #2E7D6B, #4AA995);
-      --btn-primary-border: rgba(126, 224, 202, 0.38);
-      --btn-primary-text: #F6FCFA;
-      --btn-primary-shadow: 0 10px 26px -8px rgba(46, 125, 107, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-
-      --nav-logo-plate: rgba(242, 250, 247, 0.92);
-      --topo-stroke: rgba(74, 169, 149, 0.085);
-      --divider-color: rgba(255, 255, 255, 0.10);
-      --chart-grid: rgba(255, 255, 255, 0.08);
-      --chart-axis: #7E9890;
-
-      --orb-1: rgba(29, 78, 66, 0.54);
-      --orb-2: rgba(74, 169, 149, 0.30);
-      --orb-3: rgba(18, 48, 41, 0.66);
-
-      --option-bg: #0D1916;
-    }
-
     [data-theme="light"] {
-      --bg-canvas: #F2F7F5;
-      --bg-overlay: rgba(16, 30, 26, 0.45);
+      --bg-canvas: #F3F5F6;
+      --bg-overlay: rgba(10, 19, 28, 0.45);
 
-      --text-primary: #13241F;
-      --text-secondary: #415A53;
-      --text-muted: #687F78;
-      --text-accent: #1D4E42;
-      --text-accent-bright: #2E7D6B;
+      --text-primary: #192D40;
+      --text-secondary: #3D5265;
+      --text-muted: #63788B;
+      --text-accent: #192D40;
+      --text-accent-bright: #4F6E89;
 
-      --glass-bg: rgba(255, 255, 255, 0.66);
-      --glass-bg-strong: rgba(255, 255, 255, 0.82);
-      --glass-bg-modal: rgba(247, 251, 249, 0.94);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-bg-modal: rgba(248, 250, 252, 0.95);
       --glass-bg-hover: rgba(255, 255, 255, 0.90);
-      --glass-nav-bg: rgba(242, 247, 245, 0.78);
+      --glass-nav-bg: rgba(243, 245, 246, 0.82);
       --glass-input-bg: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(29, 78, 66, 0.14);
-      --glass-border-hover: rgba(46, 125, 107, 0.50);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 10px 30px -14px rgba(19, 36, 31, 0.10);
-      --glass-shadow-hover: 0 18px 38px -14px rgba(29, 78, 66, 0.18), 0 0 24px -8px rgba(74, 169, 149, 0.22);
+      --glass-border: rgba(25, 45, 64, 0.14);
+      --glass-border-hover: rgba(131, 152, 171, 0.65);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      --glass-shadow: 0 12px 32px -14px rgba(25, 45, 64, 0.14);
+      --glass-shadow-hover: 0 20px 40px -14px rgba(25, 45, 64, 0.22), 0 0 26px -8px rgba(131, 152, 171, 0.30);
 
-      --pill-bg: rgba(29, 78, 66, 0.085);
-      --pill-border: rgba(29, 78, 66, 0.18);
-      --pill-active-bg: linear-gradient(135deg, #1D4E42, #2E7D6B);
-      --pill-active-text: #FFFFFF;
+      --pill-bg: rgba(25, 45, 64, 0.08);
+      --pill-border: rgba(25, 45, 64, 0.18);
+      --pill-active-bg: linear-gradient(135deg, #192D40, #2C4A66);
+      --pill-active-text: #F3F5F6;
 
-      --btn-primary-bg: linear-gradient(135deg, #1D4E42, #2E7D6B);
-      --btn-primary-border: rgba(29, 78, 66, 0.24);
-      --btn-primary-text: #FFFFFF;
-      --btn-primary-shadow: 0 10px 24px -8px rgba(29, 78, 66, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --btn-primary-bg: linear-gradient(135deg, #192D40, #2C4A66);
+      --btn-primary-border: rgba(25, 45, 64, 0.26);
+      --btn-primary-text: #F3F5F6;
+      --btn-primary-shadow: 0 10px 24px -8px rgba(25, 45, 64, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.20);
 
-      --nav-logo-plate: rgba(255, 255, 255, 0.92);
-      --topo-stroke: rgba(29, 78, 66, 0.075);
-      --divider-color: rgba(29, 78, 66, 0.12);
-      --chart-grid: rgba(29, 78, 66, 0.10);
-      --chart-axis: #526B64;
+      --nav-logo-plate: rgba(243, 245, 246, 0.96);
+      --nav-logo-border: rgba(25, 45, 64, 0.16);
+      --topo-stroke: rgba(25, 45, 64, 0.075);
+      --divider-color: rgba(25, 45, 64, 0.12);
+      --chart-grid: rgba(25, 45, 64, 0.10);
+      --chart-axis: #546B80;
 
-      --orb-1: rgba(132, 206, 186, 0.44);
-      --orb-2: rgba(164, 214, 226, 0.44);
-      --orb-3: rgba(186, 224, 211, 0.56);
+      --orb-1: rgba(131, 152, 171, 0.38);
+      --orb-2: rgba(179, 200, 219, 0.44);
+      --orb-3: rgba(158, 177, 194, 0.34);
 
       --option-bg: #FFFFFF;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0A131C;
+      --bg-overlay: rgba(6, 12, 18, 0.82);
+
+      --text-primary: #F3F5F6;
+      --text-secondary: #B4C3D0;
+      --text-muted: #7D92A5;
+      --text-accent: #8398AB;
+      --text-accent-bright: #B3C8DB;
+
+      --glass-bg: rgba(18, 33, 48, 0.62);
+      --glass-bg-strong: rgba(22, 40, 58, 0.78);
+      --glass-bg-modal: rgba(12, 23, 34, 0.92);
+      --glass-bg-hover: rgba(25, 45, 64, 0.78);
+      --glass-nav-bg: rgba(10, 19, 28, 0.80);
+      --glass-input-bg: rgba(255, 255, 255, 0.055);
+      --glass-border: rgba(131, 152, 171, 0.22);
+      --glass-border-hover: rgba(179, 200, 219, 0.50);
+      --glass-highlight: inset 0 1px 0 rgba(243, 245, 246, 0.12);
+      --glass-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
+      --glass-shadow-hover: 0 22px 46px -14px rgba(0, 0, 0, 0.74), 0 0 32px -10px rgba(131, 152, 171, 0.30);
+
+      --pill-bg: rgba(131, 152, 171, 0.18);
+      --pill-border: rgba(179, 200, 219, 0.30);
+      --pill-active-bg: linear-gradient(135deg, #274460, #4A6A87);
+      --pill-active-text: #F3F5F6;
+
+      --btn-primary-bg: linear-gradient(135deg, #274460, #4A6A87);
+      --btn-primary-border: rgba(179, 200, 219, 0.36);
+      --btn-primary-text: #F3F5F6;
+      --btn-primary-shadow: 0 10px 26px -8px rgba(25, 45, 64, 0.65), inset 0 1px 0 rgba(243, 245, 246, 0.20);
+
+      --nav-logo-plate: rgba(243, 245, 246, 0.96);
+      --nav-logo-border: rgba(131, 152, 171, 0.42);
+      --topo-stroke: rgba(131, 152, 171, 0.09);
+      --divider-color: rgba(131, 152, 171, 0.18);
+      --chart-grid: rgba(131, 152, 171, 0.14);
+      --chart-axis: #8FA4B7;
+
+      --orb-1: rgba(25, 45, 64, 0.65);
+      --orb-2: rgba(131, 152, 171, 0.24);
+      --orb-3: rgba(18, 36, 54, 0.70);
+
+      --option-bg: #0E1B28;
     }
 
     /* =====================================================================
@@ -155,12 +161,18 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
+    .font-brand {
+      font-family: 'Comfortaa', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
 
     ::selection {
-      background-color: rgba(74, 169, 149, 0.32);
+      background-color: rgba(131, 152, 171, 0.35);
       color: var(--text-primary);
     }
 
@@ -261,7 +273,7 @@
     .glass-input:focus {
       outline: none;
       border-color: var(--text-accent);
-      box-shadow: 0 0 0 3px rgba(74, 169, 149, 0.20);
+      box-shadow: 0 0 0 3px rgba(131, 152, 171, 0.26);
     }
 
     .glass-btn-primary {
@@ -296,19 +308,19 @@
       background: var(--pill-active-bg);
       color: var(--pill-active-text);
       border-color: transparent;
-      box-shadow: 0 6px 18px -6px rgba(46, 125, 107, 0.55);
+      box-shadow: 0 6px 18px -6px rgba(25, 45, 64, 0.45);
     }
 
     .nav-emblem-plate {
       background: var(--nav-logo-plate);
-      border: 1px solid rgba(74, 169, 149, 0.35);
+      border: 1px solid var(--nav-logo-border);
     }
 
     .alpine-fallback-bg {
       background:
-        radial-gradient(circle at 20% 25%, rgba(74, 169, 149, 0.38), transparent 55%),
-        radial-gradient(circle at 80% 75%, rgba(29, 78, 66, 0.55), transparent 60%),
-        linear-gradient(135deg, #0E231E 0%, #1B4137 52%, #0A1815 100%);
+        radial-gradient(circle at 20% 25%, rgba(131, 152, 171, 0.36), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(25, 45, 64, 0.65), transparent 60%),
+        linear-gradient(135deg, #0E1B28 0%, #192D40 52%, #0A131C 100%);
     }
 
     /* Utility color classes mapped to CSS custom properties */
@@ -327,17 +339,17 @@
       background: transparent;
     }
     .glass-scroll::-webkit-scrollbar-thumb {
-      background: rgba(74, 169, 149, 0.32);
+      background: rgba(131, 152, 171, 0.36);
       border-radius: 9999px;
     }
     .glass-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(74, 169, 149, 0.55);
+      background: rgba(131, 152, 171, 0.60);
     }
 
     /* GPX Dropzone active state */
     .gpx-drop-active {
-      border-color: #4AA995 !important;
-      background: rgba(74, 169, 149, 0.14) !important;
+      border-color: #8398AB !important;
+      background: rgba(131, 152, 171, 0.16) !important;
     }
 
     /* Line clamping */
@@ -356,57 +368,49 @@
 <body id="top" class="relative min-h-screen overflow-x-hidden antialiased">
 
   <!-- =====================================================================
-       EXACT ALTITUDIAN INLINE SVG EMBLEM DEFINITION
-       3 concentric upper arches + 19 bilaterally symmetric lower dots
-       Pine-to-teal linear gradient (#1E4D40 -> #4A9380) + soft drop shadow
+       OFFICIAL 2026 ALTITUDIAN INLINE SVG SYMBOL
+       Three flowing, tapered mountain ridgelines with subtle 3D matte relief
+       Top & Bottom: Summit Navy (#192D40) | Middle: Alpine Blue (#8398AB)
        ===================================================================== -->
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
     <defs>
-      <linearGradient id="altitudian-grad" x1="15%" y1="88%" x2="85%" y2="12%">
-        <stop offset="0%" stop-color="#1E4D40" />
-        <stop offset="50%" stop-color="#337161" />
-        <stop offset="100%" stop-color="#4A9380" />
+      <linearGradient id="ridge-navy-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#25415B" />
+        <stop offset="50%" stop-color="#192D40" />
+        <stop offset="100%" stop-color="#101E2C" />
       </linearGradient>
-      <filter id="altitudian-shadow" x="-15%" y="-15%" width="130%" height="135%">
-        <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#0B1815" flood-opacity="0.22" />
+      <linearGradient id="ridge-blue-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#9EB1C2" />
+        <stop offset="50%" stop-color="#8398AB" />
+        <stop offset="100%" stop-color="#647B90" />
+      </linearGradient>
+      <filter id="altitudian-relief-shadow" x="-12%" y="-15%" width="124%" height="138%">
+        <feDropShadow dx="0" dy="3.2" stdDeviation="2.4" flood-color="#0A131C" flood-opacity="0.22" />
       </filter>
-      <symbol id="altitudian-emblem" viewBox="0 0 200 200">
-        <g filter="url(#altitudian-shadow)">
-          <!-- Upper Half: 3 Concentric Semicircular Arches -->
-          <g fill="none" stroke="url(#altitudian-grad)" stroke-width="11" stroke-linecap="round">
-            <path d="M 28 100 A 72 72 0 0 1 172 100" />
-            <path d="M 51 100 A 49 49 0 0 1 149 100" />
-            <path d="M 74 100 A 26 26 0 0 1 126 100" />
-          </g>
-          <!-- Lower Half: 19 Bilaterally Symmetric Circular Dots (10 + 6 + 3) -->
-          <g fill="url(#altitudian-grad)">
-            <circle cx="30.8" cy="119.8" r="5.6" />
-            <circle cx="39.2" cy="138.6" r="5.6" />
-            <circle cx="52.7" cy="154.2" r="5.6" />
-            <circle cx="69.9" cy="165.4" r="5.6" />
-            <circle cx="89.7" cy="171.3" r="5.6" />
-            <circle cx="110.3" cy="171.3" r="5.6" />
-            <circle cx="130.1" cy="165.4" r="5.6" />
-            <circle cx="147.3" cy="154.2" r="5.6" />
-            <circle cx="160.8" cy="138.6" r="5.6" />
-            <circle cx="169.2" cy="119.8" r="5.6" />
-            <circle cx="54.9" cy="119.1" r="5.6" />
-            <circle cx="68.4" cy="137.4" r="5.6" />
-            <circle cx="88.6" cy="147.7" r="5.6" />
-            <circle cx="111.4" cy="147.7" r="5.6" />
-            <circle cx="131.6" cy="137.4" r="5.6" />
-            <circle cx="145.1" cy="119.1" r="5.6" />
-            <circle cx="80.0" cy="119.1" r="5.6" />
-            <circle cx="100.0" cy="127.2" r="5.6" />
-            <circle cx="120.0" cy="119.1" r="5.6" />
-          </g>
+      <symbol id="altitudian-ridgelines" viewBox="0 0 240 130">
+        <g filter="url(#altitudian-relief-shadow)">
+          <!-- Top Ridgeline: Thickest at asymmetric crest (~x=152), sharp tapered points -->
+          <path
+            fill="url(#ridge-navy-grad)"
+            d="M 18 86 C 72 68, 114 14, 152 14 C 184 14, 200 50, 224 72 C 198 58, 180 30, 152 30 C 118 30, 76 76, 18 86 Z"
+          />
+          <!-- Middle Ridgeline: Alpine Blue, flowing parallel with tapered ends -->
+          <path
+            fill="url(#ridge-blue-grad)"
+            d="M 10 102 C 68 88, 118 42, 156 42 C 184 42, 202 72, 222 90 C 198 78, 180 56, 156 56 C 122 56, 72 96, 10 102 Z"
+          />
+          <!-- Bottom Ridgeline: Shorter, tucked beneath middle ridge -->
+          <path
+            fill="url(#ridge-navy-grad)"
+            d="M 52 108 C 98 100, 126 70, 158 70 C 184 70, 204 92, 226 106 C 202 98, 182 84, 158 84 C 128 84, 100 106, 52 108 Z"
+          />
         </g>
       </symbol>
     </defs>
   </svg>
 
   <!-- =====================================================================
-       FIXED AMBIENT BACKDROP: BLURRED PINE-TEAL ORBS & TOPOGRAPHIC LINES
+       FIXED AMBIENT BACKDROP: BLURRED ALPINE BLUE ORBS & TOPOGRAPHIC LINES
        ===================================================================== -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="ambient-orb-1 absolute -top-40 -left-32 w-[540px] h-[540px] rounded-full blur-3xl"></div>
@@ -430,15 +434,15 @@
        ===================================================================== -->
   <header class="glass-nav sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Left: Brand Emblem + Wordmark + Waypoints Pill -->
+      <!-- Left: Brand Emblem + Comfortaa Wordmark + Waypoints Pill -->
       <div class="flex items-center gap-3 min-w-0">
         <a href="./index.html" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
-          <span class="nav-emblem-plate w-9 h-9 rounded-xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <svg class="w-7 h-7" aria-hidden="true">
-              <use href="#altitudian-emblem"></use>
+          <span class="nav-emblem-plate w-10 h-9 rounded-xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 px-1">
+            <svg class="w-8 h-5" aria-hidden="true">
+              <use href="#altitudian-ridgelines"></use>
             </svg>
           </span>
-          <span class="text-lg font-semibold tracking-tight text-t-primary">Altitudian</span>
+          <span class="font-brand text-lg text-t-primary">Altitudian</span>
         </a>
         <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full glass-pill text-[11px] font-medium tracking-wide truncate">
           Waypoints
@@ -449,7 +453,8 @@
       <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium">
         <a href="./index.html" class="text-t-secondary hover:text-t-accent transition-colors py-2">Home</a>
         <a href="./altitudian_wayfinder.html" class="text-t-secondary hover:text-t-accent transition-colors py-2">Wayfinder</a>
-        <a href="./altitudian_waypoints.html" aria-current="page" class="text-t-accent font-semibold py-2 relative after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[#4AA995]">Waypoints</a>
+        <a href="./altitudian_waypoints.html" aria-current="page" class="text-t-accent font-semibold py-2 relative after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[#8398AB]">Waypoints</a>
+        <a href="./altitudian_wayframes.html" class="text-t-secondary hover:text-t-accent transition-colors py-2">Wayframes</a>
       </nav>
 
       <!-- Right Controls: + New Entry, Backup, Theme Toggle, Mobile Menu -->
@@ -457,7 +462,7 @@
         <button
           id="btn-new-entry"
           type="button"
-          class="glass-btn-primary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4AA995]/60"
+          class="glass-btn-primary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8398AB]/60"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -469,7 +474,7 @@
           id="btn-open-backup"
           type="button"
           title="Backup & Restore JSON"
-          class="glass-btn-secondary hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4AA995]/50"
+          class="glass-btn-secondary hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8398AB]/50"
         >
           <svg class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -482,15 +487,15 @@
           type="button"
           aria-label="Toggle Dark and Light Glass theme"
           title="Switch Dark / Light Glass"
-          class="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4AA995]/50"
+          class="glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8398AB]/50"
         >
-          <svg id="theme-icon-sun" class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="theme-icon-sun" class="w-4 h-4 text-t-accent hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
           </svg>
-          <svg id="theme-icon-moon" class="w-4 h-4 text-t-accent hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="theme-icon-moon" class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
           </svg>
-          <span id="theme-toggle-label" class="hidden xl:inline">Light Glass</span>
+          <span id="theme-toggle-label" class="hidden xl:inline">Dark Glass</span>
         </button>
 
         <!-- Mobile Menu Toggle -->
@@ -517,6 +522,7 @@
         <a href="./index.html" class="px-3 py-2.5 rounded-xl text-t-secondary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Home</a>
         <a href="./altitudian_wayfinder.html" class="px-3 py-2.5 rounded-xl text-t-secondary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Wayfinder</a>
         <a href="./altitudian_waypoints.html" class="px-3 py-2.5 rounded-xl glass-pill font-semibold">Waypoints</a>
+        <a href="./altitudian_wayframes.html" class="px-3 py-2.5 rounded-xl text-t-secondary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Wayframes</a>
         <button id="btn-mobile-backup" type="button" class="text-left px-3 py-2.5 rounded-xl text-t-secondary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">
           Backup &amp; Restore JSON
         </button>
@@ -543,7 +549,7 @@
         </p>
       </div>
       <div class="flex items-center gap-2 text-xs text-t-muted">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="inline-block w-2 h-2 rounded-full bg-[#8398AB]"></span>
         <span>Saved locally in browser · JSON backup ready</span>
       </div>
     </section>
@@ -639,7 +645,7 @@
               <span id="stat-xiaobaiyue-count">0</span> <span class="text-xs sm:text-sm font-normal text-t-muted">/ 100</span>
             </p>
             <div class="mt-2.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden border border-t-divider">
-              <div id="stat-xiaobaiyue-bar" class="h-full rounded-full bg-gradient-to-r from-[#2E7D6B] to-[#4AA995] transition-all duration-500" style="width: 0%"></div>
+              <div id="stat-xiaobaiyue-bar" class="h-full rounded-full bg-gradient-to-r from-[#192D40] to-[#8398AB] transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
@@ -655,7 +661,7 @@
               <span id="stat-baiyue-count">0</span> <span class="text-xs sm:text-sm font-normal text-t-muted">/ 100</span>
             </p>
             <div class="mt-2.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden border border-t-divider">
-              <div id="stat-baiyue-bar" class="h-full rounded-full bg-gradient-to-r from-[#2E7D6B] to-[#7EE0CA] transition-all duration-500" style="width: 0%"></div>
+              <div id="stat-baiyue-bar" class="h-full rounded-full bg-gradient-to-r from-[#274460] to-[#B3C8DB] transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
@@ -807,14 +813,15 @@
   <footer class="border-t border-t-divider glass-nav mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-t-muted">
       <div class="flex items-center gap-2.5">
-        <span class="nav-emblem-plate w-7 h-7 rounded-lg flex items-center justify-center">
-          <svg class="w-5 h-5" aria-hidden="true"><use href="#altitudian-emblem"></use></svg>
+        <span class="nav-emblem-plate w-8 h-7 rounded-lg flex items-center justify-center px-1 shrink-0">
+          <svg class="w-6 h-4" aria-hidden="true"><use href="#altitudian-ridgelines"></use></svg>
         </span>
-        <span>© 2026 Altitudian Waypoints · Ascend with Discipline. Explore with Humility. Grow with Purpose.</span>
+        <span>© 2026 <span class="font-brand text-t-primary">Altitudian</span> Waypoints · Ascend with Discipline. Explore with Humility. Grow with Purpose.</span>
       </div>
-      <div class="flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-5">
         <a href="./index.html" class="hover:text-t-accent transition-colors">Home Page</a>
         <a href="./altitudian_wayfinder.html" class="hover:text-t-accent transition-colors">Wayfinder</a>
+        <a href="./altitudian_wayframes.html" class="hover:text-t-accent transition-colors">Wayframes</a>
         <a href="#top" class="hover:text-t-accent transition-colors inline-flex items-center gap-1">Back to top ↑</a>
       </div>
     </div>
@@ -863,7 +870,7 @@
         <!-- Hero Banner -->
         <div id="reader-hero-wrap" class="relative h-64 sm:h-80 w-full alpine-fallback-bg overflow-hidden">
           <img id="reader-hero-img" src="" alt="" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#060D0B]/90 via-[#060D0B]/35 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A131C]/90 via-[#0A131C]/35 to-transparent"></div>
           <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8">
             <div id="reader-meta-badges" class="flex flex-wrap items-center gap-2 mb-3 text-xs"></div>
             <h2 id="reader-title" class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white"></h2>
@@ -956,7 +963,7 @@
               <p id="reader-reflections" class="text-sm sm:text-base text-t-secondary leading-[1.8] whitespace-pre-line"></p>
             </section>
 
-            <section class="glass-card rounded-2xl p-6 border-l-2 border-l-[#4AA995]">
+            <section class="glass-card rounded-2xl p-6 border-l-2 border-l-[#8398AB]">
               <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-t-accent mb-2.5">04 · Lessons Learned</h3>
               <p id="reader-lessons" class="text-sm sm:text-base text-t-primary leading-[1.8] whitespace-pre-line"></p>
             </section>
@@ -1107,7 +1114,7 @@
 
             <div
               id="gpx-dropzone"
-              class="glass-card rounded-2xl border-dashed border-2 p-6 text-center cursor-pointer transition-all hover:border-[#4AA995]"
+              class="glass-card rounded-2xl border-dashed border-2 p-6 text-center cursor-pointer transition-all hover:border-[#8398AB]"
             >
               <input id="gpx-file-input" type="file" accept=".gpx,application/gpx+xml,text/xml" class="hidden" />
               <svg class="w-8 h-8 mx-auto text-t-accent mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
@@ -1283,15 +1290,15 @@
         </div>
         <div class="flex items-center gap-4 text-xs text-t-secondary">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="radio" name="import-mode" value="merge" checked class="accent-[#4AA995]" />
+            <input type="radio" name="import-mode" value="merge" checked class="accent-[#4F6E89]" />
             <span>Merge with existing</span>
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="radio" name="import-mode" value="replace" class="accent-[#4AA995]" />
+            <input type="radio" name="import-mode" value="replace" class="accent-[#4F6E89]" />
             <span>Replace all entries</span>
           </label>
         </div>
-        <input id="import-json-input" type="file" accept=".json,application/json" class="block w-full text-xs text-t-secondary file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border file:border-[var(--glass-border)] file:text-xs file:font-medium file:bg-[var(--glass-input-bg)] file:text-[var(--text-primary)] hover:file:border-[#4AA995] cursor-pointer" />
+        <input id="import-json-input" type="file" accept=".json,application/json" class="block w-full text-xs text-t-secondary file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border file:border-[var(--glass-border)] file:text-xs file:font-medium file:bg-[var(--glass-input-bg)] file:text-[var(--text-primary)] hover:file:border-[#8398AB] cursor-pointer" />
       </div>
 
       <!-- Reset Sample Data Block -->
@@ -1340,7 +1347,7 @@
   <div
     id="lightbox-modal"
     class="hidden fixed inset-0 z-[70] flex flex-col items-center justify-center p-4 sm:p-8"
-    style="background: rgba(4, 9, 8, 0.94); backdrop-filter: blur(14px);"
+    style="background: rgba(10, 19, 28, 0.94); backdrop-filter: blur(14px);"
     role="dialog"
     aria-modal="true"
     aria-label="Photo Lightbox"
@@ -1386,9 +1393,9 @@
          CONSTANTS & STORAGE KEYS
          ------------------------------------------------------------------- */
       const STORAGE_KEY = 'altitudian_waypoints_v1';
-      // Synced with index.html dark/light glass theme key
-      const THEME_KEY = 'altitudian-glass-theme';
-
+      // Synced with index.html dark/light glass theme keys
+      const THEME_KEY_PRIMARY = 'altitudian-glass-theme';
+      const THEME_KEY_LEGACY = 'altitudian_theme';
       const SERIES_LIST = [
         'All',
         'Taiwan Hiking Series',
@@ -1766,8 +1773,8 @@
       function showToast(message, type = 'success') {
         const container = document.getElementById('toast-container');
         const el = document.createElement('div');
-        const accent = type === 'error' ? 'border-rose-400/50 text-rose-200' : 'border-[#4AA995]/50 text-t-primary';
-        const dot = type === 'error' ? 'bg-rose-400' : 'bg-[#4AA995]';
+        const accent = type === 'error' ? 'border-rose-400/50 text-rose-200' : 'border-[#8398AB]/50 text-t-primary';
+        const dot = type === 'error' ? 'bg-rose-400' : 'bg-[#8398AB]';
         el.className = `pointer-events-auto glass-modal ${accent} px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-xl transition-all duration-300 translate-y-2 opacity-0`;
         el.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span>${escapeHtml(message)}</span>`;
         container.appendChild(el);
@@ -1796,7 +1803,7 @@
          THEME MANAGEMENT (DARK / LIGHT GLASS — SYNCED WITH INDEX.HTML)
          ------------------------------------------------------------------- */
       function syncThemeUI() {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
         const isLight = current === 'light';
         document.getElementById('theme-icon-sun').classList.toggle('hidden', isLight);
         document.getElementById('theme-icon-moon').classList.toggle('hidden', !isLight);
@@ -1804,11 +1811,12 @@
       }
 
       function toggleTheme() {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = current === 'dark' ? 'light' : 'dark';
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'light' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', next);
         try {
-          localStorage.setItem(THEME_KEY, next);
+          localStorage.setItem(THEME_KEY_PRIMARY, next);
+          localStorage.setItem(THEME_KEY_LEGACY, next);
         } catch (e) {}
         syncThemeUI();
       }
@@ -2042,7 +2050,7 @@
           container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${list.map(renderGridCard).join('')}</div>`;
         } else {
           container.innerHTML = `
-            <div class="relative pl-6 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-2 sm:before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-[#4AA995] before:via-[#2E7D6B]/60 before:to-transparent">
+            <div class="relative pl-6 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-2 sm:before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-[#8398AB] before:via-[#192D40]/60 before:to-transparent">
               ${list.map(renderTimelineItem).join('')}
             </div>`;
         }
@@ -2066,12 +2074,12 @@
         const metaParts = [entry.region, entry.difficulty, entry.localGrade].filter(Boolean);
 
         return `
-          <article data-entry-id="${escapeHtml(entry.id)}" tabindex="0" role="button" class="glass-card glass-interactive group rounded-3xl overflow-hidden flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4AA995]/60">
+          <article data-entry-id="${escapeHtml(entry.id)}" tabindex="0" role="button" class="glass-card glass-interactive group rounded-3xl overflow-hidden flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8398AB]/60">
             <div class="relative h-48 w-full alpine-fallback-bg overflow-hidden">
               ${entry.heroImage ? `<img data-fallback="1" src="${escapeHtml(entry.heroImage)}" alt="${escapeHtml(entry.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />` : ''}
-              <div class="absolute inset-0 bg-gradient-to-t from-[#060D0B]/85 via-[#060D0B]/20 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0A131C]/85 via-[#0A131C]/20 to-transparent"></div>
               <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-medium text-[#7EE0CA] truncate">
+                <span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-medium text-[#B3C8DB] truncate">
                   ${escapeHtml(entry.series)}
                 </span>
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -2122,9 +2130,9 @@
         const locationBits = [entry.region, entry.difficulty, entry.localGrade].filter(Boolean).join(' · ');
         return `
           <div class="relative">
-            <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-3.5 h-3.5 rounded-full bg-[#4AA995] ring-4 ring-[#4AA995]/20"></span>
+            <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-3.5 h-3.5 rounded-full bg-[#8398AB] ring-4 ring-[#8398AB]/25"></span>
 
-            <article data-entry-id="${escapeHtml(entry.id)}" tabindex="0" role="button" class="glass-card glass-interactive group rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-stretch cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4AA995]/60">
+            <article data-entry-id="${escapeHtml(entry.id)}" tabindex="0" role="button" class="glass-card glass-interactive group rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-stretch cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8398AB]/60">
               <div class="relative sm:w-44 h-36 sm:h-auto rounded-xl overflow-hidden alpine-fallback-bg shrink-0">
                 ${entry.heroImage ? `<img data-fallback="1" src="${escapeHtml(entry.heroImage)}" alt="${escapeHtml(entry.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />` : ''}
                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-[10px] font-semibold text-white">
@@ -2225,17 +2233,17 @@
             <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block overflow-visible" role="img" aria-label="Interactive elevation profile chart">
               <defs>
                 <linearGradient id="ele-fill-${uniqueId}" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#4AA995" stop-opacity="0.45" />
-                  <stop offset="100%" stop-color="#2E7D6B" stop-opacity="0.02" />
+                  <stop offset="0%" stop-color="#8398AB" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#192D40" stop-opacity="0.04" />
                 </linearGradient>
               </defs>
               ${gridSvg}
               ${xTicksSvg}
               <path d="${areaPath}" fill="url(#ele-fill-${uniqueId})" />
-              <path d="${linePath}" fill="none" stroke="#4AA995" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="${peakX}" cy="${peakY}" r="4.5" fill="#7EE0CA" stroke="#060D0B" stroke-width="1.5" />
-              <line class="chart-crosshair-line" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#7EE0CA" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />
-              <circle class="chart-crosshair-dot" cx="0" cy="0" r="5" fill="#4AA995" stroke="#ffffff" stroke-width="2" opacity="0" />
+              <path d="${linePath}" fill="none" stroke="#8398AB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="${peakX}" cy="${peakY}" r="4.5" fill="#B3C8DB" stroke="#0A131C" stroke-width="1.5" />
+              <line class="chart-crosshair-line" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#B3C8DB" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />
+              <circle class="chart-crosshair-dot" cx="0" cy="0" r="5" fill="#8398AB" stroke="#ffffff" stroke-width="2" opacity="0" />
               <rect class="chart-hit-area" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />
             </svg>
             <div class="chart-tooltip pointer-events-none hidden absolute top-2 px-2.5 py-1.5 rounded-xl glass-modal text-[11px] font-medium text-t-primary tabular-nums shadow-lg whitespace-nowrap"></div>
