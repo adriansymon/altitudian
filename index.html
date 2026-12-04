@@ -1,35 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth" data-theme="dark">
+<html lang="en" class="scroll-smooth" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Altitudian — Driven by Altitude. Defined by Character.</title>
   <meta name="description" content="Altitudian — A personal mountaineering chronicle and web-based hiking suite featuring Wayfinder, Waypoints, and Wayframes across Taiwan, the Philippines, and distant alpine horizons." />
 
-  <!-- Initialize saved Altitudian theme before first paint (synced across both keys) -->
+  <!-- Initialize saved Altitudian theme before first paint (defaults to Light Glass) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('altitudian-glass-theme') || localStorage.getItem('altitudian_theme');
-        if (saved === 'light' || saved === 'dark') {
+        if (saved === 'dark' || saved === 'light') {
           document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (e) {
-        // Default safely to dark alpine glass
+        document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
 
-  <!-- Data-URI SVG Favicon matching the exact Altitudian emblem -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15%25' y1='88%25' x2='85%25' y2='12%25'%3E%3Cstop offset='0%25' stop-color='%231C4338'/%3E%3Cstop offset='50%25' stop-color='%2333695A'/%3E%3Cstop offset='100%25' stop-color='%234B8B78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M 28 100 A 72 72 0 0 1 172 100'/%3E%3Cpath d='M 51 100 A 49 49 0 0 1 149 100'/%3E%3Cpath d='M 74 100 A 26 26 0 0 1 126 100'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Ccircle cx='30.8' cy='119.8' r='5.6'/%3E%3Ccircle cx='39.2' cy='138.6' r='5.6'/%3E%3Ccircle cx='52.7' cy='154.2' r='5.6'/%3E%3Ccircle cx='69.9' cy='165.4' r='5.6'/%3E%3Ccircle cx='89.7' cy='171.3' r='5.6'/%3E%3Ccircle cx='110.3' cy='171.3' r='5.6'/%3E%3Ccircle cx='130.1' cy='165.4' r='5.6'/%3E%3Ccircle cx='147.3' cy='154.2' r='5.6'/%3E%3Ccircle cx='160.8' cy='138.6' r='5.6'/%3E%3Ccircle cx='169.2' cy='119.8' r='5.6'/%3E%3Ccircle cx='54.9' cy='119.1' r='5.6'/%3E%3Ccircle cx='68.4' cy='137.4' r='5.6'/%3E%3Ccircle cx='88.6' cy='147.7' r='5.6'/%3E%3Ccircle cx='111.4' cy='147.7' r='5.6'/%3E%3Ccircle cx='131.6' cy='137.4' r='5.6'/%3E%3Ccircle cx='145.1' cy='119.1' r='5.6'/%3E%3Ccircle cx='80.0' cy='119.1' r='5.6'/%3E%3Ccircle cx='100.0' cy='127.2' r='5.6'/%3E%3Ccircle cx='120.0' cy='119.1' r='5.6'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Data-URI SVG Favicon matching the Official 2026 3-Ridgeline Altitudian Symbol -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130'%3E%3Cdefs%3E%3ClinearGradient id='n' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2325415B'/%3E%3Cstop offset='50%25' stop-color='%23192D40'/%3E%3Cstop offset='100%25' stop-color='%23101E2C'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%239EB1C2'/%3E%3Cstop offset='50%25' stop-color='%238398AB'/%3E%3Cstop offset='100%25' stop-color='%23647B90'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23n)' d='M 18 86 C 72 68, 114 14, 152 14 C 184 14, 200 50, 224 72 C 198 58, 180 30, 152 30 C 118 30, 76 76, 18 86 Z'/%3E%3Cpath fill='url(%23b)' d='M 10 102 C 68 88, 118 42, 156 42 C 184 42, 202 72, 222 90 C 198 78, 180 56, 156 56 C 122 56, 72 96, 10 102 Z'/%3E%3Cpath fill='url(%23n)' d='M 52 108 C 98 100, 126 70, 158 70 C 184 70, 204 92, 226 106 C 202 98, 182 84, 158 84 C 128 84, 100 106, 52 108 Z'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Inter + Noto Sans TC -->
+  <!-- Google Fonts: Comfortaa (700) strictly for Brand Wordmark + Inter & Noto Sans TC for UI/Body -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Leaflet 1.9.4 CSS (no integrity/crossorigin for sandboxed preview stability) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,6 +38,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'Noto Sans TC', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            brand: ['Comfortaa', 'Inter', 'sans-serif'],
           },
         },
       },
@@ -47,124 +47,148 @@
 
   <style>
     /* =====================================================================
-       ALTITUDIAN GLASSMORPHISM & CARTOGRAPHIC DESIGN TOKENS
-       Dark Alpine Glass (#060D0B) & Light Glass (#F2F7F5)
+       ALTITUDIAN 2026 OFFICIAL COLOR PALETTE & GLASSMORPHISM TOKENS
+       Summit Navy (#192D40) · Alpine Blue (#8398AB) · Glacier White (#F3F5F6)
+       Default: Light Glass | Toggleable: Dark Glass
        ===================================================================== */
     :root,
-    [data-theme="dark"] {
-      --bg-canvas: #060D0B;
-      --text-primary: #F2F7F5;
-      --text-secondary: #A3B8B1;
-      --text-muted: #6F8880;
-      --text-accent: #52B79B;
-      --text-accent-strong: #7EE4C8;
+    [data-theme="light"] {
+      --bg-canvas: #F3F5F6;
+      --bg-sky-gradient: linear-gradient(180deg, #F3F5F6 0%, #EAEFF3 42%, #E1E9F0 100%);
+      --sheen-gradient: radial-gradient(ellipse 60% 42% at 50% 35%, rgba(131, 152, 171, 0.24) 0%, rgba(255, 255, 255, 0.36) 45%, transparent 75%);
 
-      --glass-nav-bg: rgba(6, 13, 11, 0.76);
-      --glass-bg: rgba(10, 22, 18, 0.62);
-      --glass-bg-hover: rgba(16, 34, 28, 0.76);
-      --glass-bg-dropdown: rgba(9, 19, 16, 0.95);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-border-hover: rgba(82, 183, 155, 0.50);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --glass-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.62);
-      --glass-shadow-hover: 0 22px 46px -14px rgba(0, 0, 0, 0.72), 0 0 32px -10px rgba(75, 139, 120, 0.34);
+      --text-primary: #192D40;
+      --text-secondary: #3D5265;
+      --text-muted: #63788B;
+      --text-accent: #192D40;
+      --text-accent-strong: #4F6E89;
 
-      --pill-bg: rgba(75, 139, 120, 0.18);
-      --pill-border: rgba(116, 216, 190, 0.32);
+      /* Adaptive Logo Gradient Stops (True Summit Navy on Light Glass) */
+      --logo-navy-hi: #25415B;
+      --logo-navy-mid: #192D40;
+      --logo-navy-lo: #101E2C;
+      --logo-blue-hi: #9EB1C2;
+      --logo-blue-mid: #8398AB;
+      --logo-blue-lo: #647B90;
 
-      --btn-primary-bg: linear-gradient(135deg, #25584A, #4B8B78);
-      --btn-primary-border: rgba(126, 228, 200, 0.38);
-      --btn-primary-text: #F6FCFA;
-      --btn-primary-shadow: 0 10px 26px -8px rgba(51, 105, 90, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      /* Layered Mountain Ridgeline Background Tokens (Light Glass) */
+      --ridge-far-fill: rgba(131, 152, 171, 0.16);
+      --ridge-far-stroke: rgba(131, 152, 171, 0.30);
+      --ridge-mid-fill: rgba(131, 152, 171, 0.24);
+      --ridge-mid-stroke: rgba(255, 255, 255, 0.72);
+      --ridge-near-fill: rgba(25, 45, 64, 0.12);
+      --ridge-near-stroke: rgba(25, 45, 64, 0.22);
+      --watermark-stroke: rgba(25, 45, 64, 0.16);
 
-      --nav-logo-plate: rgba(242, 250, 247, 0.94);
-      --medallion-bg: rgba(242, 250, 247, 0.94);
-      --medallion-border: rgba(126, 228, 200, 0.42);
-      --medallion-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.65), 0 0 38px -8px rgba(75, 139, 120, 0.42);
-      --icon-well-bg: rgba(75, 139, 120, 0.16);
-      --icon-well-border: rgba(116, 216, 190, 0.28);
+      /* Hero Soft Alpine Blue Radial Glow (Light Glass) */
+      --hero-glow: radial-gradient(ellipse 58% 58% at 50% 50%, rgba(131, 152, 171, 0.36) 0%, rgba(131, 152, 171, 0.14) 48%, transparent 74%);
 
-      --divider-color: rgba(255, 255, 255, 0.10);
+      /* Frosted Glass Surface Tokens */
+      --glass-nav-bg: rgba(243, 245, 246, 0.80);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-hover: rgba(255, 255, 255, 0.88);
+      --glass-bg-dropdown: rgba(250, 252, 253, 0.96);
+      --glass-border: rgba(25, 45, 64, 0.14);
+      --glass-border-hover: rgba(131, 152, 171, 0.65);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      --glass-shadow: 0 12px 32px -14px rgba(25, 45, 64, 0.14);
+      --glass-shadow-hover: 0 20px 40px -14px rgba(25, 45, 64, 0.22), 0 0 26px -8px rgba(131, 152, 171, 0.30);
 
-      /* Real Cartographic Map Tile & Ridge Overlay Tokens (Dark Glass) */
-      --map-tile-filter: invert(100%) hue-rotate(155deg) saturate(0.45) brightness(0.55) contrast(1.12);
-      --map-tile-opacity: 0.42;
-      --map-wash: radial-gradient(ellipse 90% 80% at 50% 25%, rgba(16, 44, 36, 0.38) 0%, rgba(6, 13, 11, 0.72) 75%, rgba(6, 13, 11, 0.90) 100%);
-      --topo-intermediate: rgba(82, 183, 155, 0.13);
-      --topo-index: rgba(82, 183, 155, 0.25);
-      --topo-label: rgba(126, 228, 200, 0.48);
-      --topo-pulse: #7EE4C8;
-      --topo-pulse-glow: rgba(126, 228, 200, 0.72);
-      --hero-vignette: radial-gradient(ellipse 68% 60% at 50% 54%, rgba(6, 13, 11, 0.76) 0%, rgba(6, 13, 11, 0.35) 58%, transparent 100%);
-      --summit-ring-stroke: rgba(126, 228, 200, 0.24);
-      --summit-index-stroke: rgba(126, 228, 200, 0.42);
+      --pill-bg: rgba(25, 45, 64, 0.08);
+      --pill-border: rgba(25, 45, 64, 0.18);
 
-      /* Philosophy Spotlight Bar Tokens (Dark Alpine Glass) */
-      --phil-bg: linear-gradient(180deg, rgba(22, 54, 45, 0.46) 0%, rgba(10, 22, 19, 0.76) 100%);
-      --phil-border: rgba(116, 216, 190, 0.22);
-      --phil-shadow: 0 22px 52px -16px rgba(0, 0, 0, 0.70), 0 0 38px -14px rgba(75, 139, 120, 0.28);
-      --phil-glow: rgba(116, 216, 190, 0.16);
-      --phil-spotlight-bg: linear-gradient(135deg, rgba(75, 139, 120, 0.24), rgba(45, 106, 91, 0.12));
-      --phil-spotlight-border: rgba(116, 216, 190, 0.42);
-      --phil-spotlight-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --btn-primary-bg: linear-gradient(135deg, #192D40, #2C4A66);
+      --btn-primary-border: rgba(25, 45, 64, 0.26);
+      --btn-primary-text: #F3F5F6;
+      --btn-primary-shadow: 0 10px 24px -8px rgba(25, 45, 64, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+
+      --nav-logo-plate: rgba(243, 245, 246, 0.96);
+      --nav-logo-border: rgba(25, 45, 64, 0.16);
+      --icon-well-bg: rgba(25, 45, 64, 0.075);
+      --icon-well-border: rgba(25, 45, 64, 0.15);
+      --divider-color: rgba(25, 45, 64, 0.12);
+
+      /* Philosophy Spotlight Bar Tokens (Light Glass) */
+      --phil-bg: rgba(235, 240, 244, 0.82);
+      --phil-border: rgba(25, 45, 64, 0.16);
+      --phil-shadow: 0 22px 46px -16px rgba(25, 45, 64, 0.18), 0 6px 18px -6px rgba(25, 45, 64, 0.08);
+      --phil-glow: rgba(131, 152, 171, 0.28);
+      --phil-spotlight-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(243, 245, 246, 0.90));
+      --phil-spotlight-border: rgba(79, 110, 137, 0.36);
+      --phil-spotlight-shadow: 0 14px 30px -12px rgba(25, 45, 64, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
 
-    [data-theme="light"] {
-      --bg-canvas: #F2F7F5;
-      --text-primary: #13241F;
-      --text-secondary: #415B53;
-      --text-muted: #687F78;
-      --text-accent: #1C4338;
-      --text-accent-strong: #2B6957;
+    [data-theme="dark"] {
+      --bg-canvas: #0A131C;
+      --bg-sky-gradient: linear-gradient(180deg, #0A131C 0%, #0E1B28 48%, #122130 100%);
+      --sheen-gradient: radial-gradient(ellipse 60% 42% at 50% 35%, rgba(131, 152, 171, 0.18) 0%, rgba(25, 45, 64, 0.28) 48%, transparent 76%);
 
-      --glass-nav-bg: rgba(242, 247, 245, 0.82);
-      --glass-bg: rgba(255, 255, 255, 0.70);
-      --glass-bg-hover: rgba(255, 255, 255, 0.90);
-      --glass-bg-dropdown: rgba(250, 253, 252, 0.97);
-      --glass-border: rgba(28, 67, 56, 0.16);
-      --glass-border-hover: rgba(51, 105, 90, 0.48);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 10px 30px -14px rgba(19, 36, 31, 0.12);
-      --glass-shadow-hover: 0 18px 38px -14px rgba(28, 67, 56, 0.18), 0 0 24px -8px rgba(75, 139, 120, 0.22);
+      --text-primary: #F3F5F6;
+      --text-secondary: #B4C3D0;
+      --text-muted: #7D92A5;
+      --text-accent: #8398AB;
+      --text-accent-strong: #B3C8DB;
 
-      --pill-bg: rgba(28, 67, 56, 0.085);
-      --pill-border: rgba(28, 67, 56, 0.18);
+      /* Adaptive Logo Gradient Stops (Luminous Glacier/Ice for Unboxed Hero on Dark Glass) */
+      --logo-navy-hi: #F3F5F6;
+      --logo-navy-mid: #DCE5EC;
+      --logo-navy-lo: #B8C8D6;
+      --logo-blue-hi: #9EB1C2;
+      --logo-blue-mid: #8398AB;
+      --logo-blue-lo: #647B90;
 
-      --btn-primary-bg: linear-gradient(135deg, #1C4338, #33695A);
-      --btn-primary-border: rgba(28, 67, 56, 0.25);
-      --btn-primary-text: #FFFFFF;
-      --btn-primary-shadow: 0 10px 24px -8px rgba(28, 67, 56, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      /* Layered Mountain Ridgeline Background Tokens (Dark Glass) */
+      --ridge-far-fill: rgba(131, 152, 171, 0.08);
+      --ridge-far-stroke: rgba(131, 152, 171, 0.18);
+      --ridge-mid-fill: rgba(25, 45, 64, 0.46);
+      --ridge-mid-stroke: rgba(179, 200, 219, 0.28);
+      --ridge-near-fill: rgba(10, 19, 28, 0.72);
+      --ridge-near-stroke: rgba(131, 152, 171, 0.32);
+      --watermark-stroke: rgba(131, 152, 171, 0.26);
 
-      --nav-logo-plate: rgba(255, 255, 255, 0.96);
-      --medallion-bg: rgba(255, 255, 255, 0.96);
-      --medallion-border: rgba(28, 67, 56, 0.18);
-      --medallion-shadow: 0 16px 36px -14px rgba(28, 67, 56, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --icon-well-bg: rgba(28, 67, 56, 0.08);
-      --icon-well-border: rgba(28, 67, 56, 0.16);
+      /* Hero Soft Alpine Blue Radial Glow (Dark Glass) */
+      --hero-glow: radial-gradient(ellipse 58% 58% at 50% 50%, rgba(131, 152, 171, 0.28) 0%, rgba(25, 45, 64, 0.34) 48%, transparent 74%);
 
-      --divider-color: rgba(28, 67, 56, 0.12);
+      /* Frosted Glass Surface Tokens */
+      --glass-nav-bg: rgba(10, 19, 28, 0.78);
+      --glass-bg: rgba(18, 33, 48, 0.62);
+      --glass-bg-hover: rgba(25, 45, 64, 0.78);
+      --glass-bg-dropdown: rgba(12, 23, 34, 0.96);
+      --glass-border: rgba(131, 152, 171, 0.22);
+      --glass-border-hover: rgba(179, 200, 219, 0.50);
+      --glass-highlight: inset 0 1px 0 rgba(243, 245, 246, 0.12);
+      --glass-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
+      --glass-shadow-hover: 0 22px 46px -14px rgba(0, 0, 0, 0.74), 0 0 32px -10px rgba(131, 152, 171, 0.30);
 
-      /* Real Cartographic Map Tile & Ridge Overlay Tokens (Light Glass) */
-      --map-tile-filter: saturate(0.32) hue-rotate(-14deg) brightness(1.06) contrast(0.92);
-      --map-tile-opacity: 0.44;
-      --map-wash: radial-gradient(ellipse 90% 80% at 50% 25%, rgba(242, 247, 245, 0.36) 0%, rgba(235, 245, 241, 0.62) 75%, rgba(242, 247, 245, 0.84) 100%);
-      --topo-intermediate: rgba(28, 67, 56, 0.11);
-      --topo-index: rgba(28, 67, 56, 0.21);
-      --topo-label: rgba(28, 67, 56, 0.52);
-      --topo-pulse: #2D6E5C;
-      --topo-pulse-glow: rgba(45, 110, 92, 0.42);
-      --hero-vignette: radial-gradient(ellipse 68% 60% at 50% 54%, rgba(242, 247, 245, 0.84) 0%, rgba(242, 247, 245, 0.42) 58%, transparent 100%);
-      --summit-ring-stroke: rgba(28, 67, 56, 0.16);
-      --summit-index-stroke: rgba(28, 67, 56, 0.30);
+      --pill-bg: rgba(131, 152, 171, 0.18);
+      --pill-border: rgba(179, 200, 219, 0.30);
 
-      /* Philosophy Spotlight Bar Tokens (Light Glass — richer pine-teal contrast) */
-      --phil-bg: rgba(232, 244, 240, 0.84);
-      --phil-border: rgba(28, 67, 56, 0.18);
-      --phil-shadow: 0 22px 46px -16px rgba(28, 67, 56, 0.18), 0 6px 18px -6px rgba(28, 67, 56, 0.08);
-      --phil-glow: rgba(75, 139, 120, 0.22);
-      --phil-spotlight-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(242, 250, 247, 0.90));
-      --phil-spotlight-border: rgba(51, 105, 90, 0.34);
-      --phil-spotlight-shadow: 0 14px 30px -12px rgba(28, 67, 56, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --btn-primary-bg: linear-gradient(135deg, #274460, #4A6A87);
+      --btn-primary-border: rgba(179, 200, 219, 0.36);
+      --btn-primary-text: #F3F5F6;
+      --btn-primary-shadow: 0 10px 26px -8px rgba(25, 45, 64, 0.65), inset 0 1px 0 rgba(243, 245, 246, 0.20);
+
+      --nav-logo-plate: rgba(243, 245, 246, 0.96);
+      --nav-logo-border: rgba(131, 152, 171, 0.42);
+      --icon-well-bg: rgba(131, 152, 171, 0.16);
+      --icon-well-border: rgba(179, 200, 219, 0.28);
+      --divider-color: rgba(131, 152, 171, 0.18);
+
+      /* Philosophy Spotlight Bar Tokens (Dark Glass) */
+      --phil-bg: linear-gradient(180deg, rgba(25, 45, 64, 0.56) 0%, rgba(12, 23, 34, 0.78) 100%);
+      --phil-border: rgba(131, 152, 171, 0.26);
+      --phil-shadow: 0 22px 52px -16px rgba(0, 0, 0, 0.72), 0 0 38px -14px rgba(131, 152, 171, 0.24);
+      --phil-glow: rgba(131, 152, 171, 0.20);
+      --phil-spotlight-bg: linear-gradient(135deg, rgba(131, 152, 171, 0.22), rgba(25, 45, 64, 0.32));
+      --phil-spotlight-border: rgba(179, 200, 219, 0.42);
+      --phil-spotlight-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(243, 245, 246, 0.14);
+    }
+
+    /* Keep true Summit Navy on Glacier White plates (Navbar & Footer) even in Dark Glass */
+    .logo-fixed-colors {
+      --logo-navy-hi: #25415B;
+      --logo-navy-mid: #192D40;
+      --logo-navy-lo: #101E2C;
     }
 
     /* =====================================================================
@@ -184,8 +208,14 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
+    .font-brand {
+      font-family: 'Comfortaa', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
     ::selection {
-      background-color: rgba(75, 139, 120, 0.32);
+      background-color: rgba(131, 152, 171, 0.35);
       color: var(--text-primary);
     }
 
@@ -196,108 +226,76 @@
     .border-t-divider { border-color: var(--divider-color); }
 
     /* =====================================================================
-       LAYER 0: ISOLATED REAL CARTOGRAPHIC LEAFLET MAP WRAPPER
+       FULL-PAGE LAYERED FLOWING MOUNTAIN RIDGELINES BACKGROUND (NO LEAFLET)
        ===================================================================== */
-    #topo-bg-wrapper {
+    #ridgeline-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      isolation: isolate;
-      background-color: var(--bg-canvas);
-    }
-
-    #leaflet-topo-canvas {
-      width: 100%;
-      height: 118vh;
-      position: absolute !important;
-      top: -9vh;
-      left: 0;
-      background: transparent !important;
-      filter: var(--map-tile-filter);
-      opacity: var(--map-tile-opacity);
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
-      transition: filter 0.35s ease, opacity 0.35s ease;
-    }
-
-    #topo-atmospheric-wash {
-      position: absolute;
-      inset: 0;
-      background: var(--map-wash);
-      pointer-events: none;
+      background: var(--bg-sky-gradient);
       transition: background 0.35s ease;
     }
 
-    /* =====================================================================
-       LAYER 1: NON-REPEATING ORGANIC RIDGE OVERLAY & TRAIL PULSES
-       ===================================================================== */
-    #topo-ridge-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: hidden;
+    /* Slow-drifting atmospheric sheen across the sky & ridges */
+    @keyframes atmosphericSheenDrift {
+      0% { transform: translate3d(-10%, -4%, 0) scale(1); opacity: 0.72; }
+      50% { transform: translate3d(10%, 4%, 0) scale(1.08); opacity: 1; }
+      100% { transform: translate3d(-10%, -4%, 0) scale(1); opacity: 0.72; }
     }
 
-    #topo-ridge-parallax {
+    .atmospheric-sheen {
       position: absolute;
-      inset: -12vh 0 0 0;
-      height: 124vh;
-      width: 100%;
+      inset: -15% -20%;
+      background: var(--sheen-gradient);
+      animation: atmosphericSheenDrift 24s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    /* 3 Distinct Parallax Ridgeline Layers (oversized vertically for safe clamping) */
+    .ridge-layer {
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      width: 104%;
       will-change: transform;
       transform: translate3d(0, 0, 0);
     }
 
-    .topo-label-text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      fill: var(--topo-label);
-      font-variant-numeric: tabular-nums;
-      user-select: none;
+    #ridge-layer-far {
+      top: -4vh;
+      height: 112vh;
     }
 
-    @keyframes trailPulseTrace {
-      0% { stroke-dashoffset: 1620; opacity: 0; }
-      10% { opacity: 0.92; }
-      82% { opacity: 0.92; }
-      100% { stroke-dashoffset: -420; opacity: 0; }
+    #ridge-layer-mid {
+      top: -6vh;
+      height: 118vh;
     }
 
-    .topo-pulse-path {
-      fill: none;
-      stroke: var(--topo-pulse);
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-dasharray: 220 1400;
-      stroke-dashoffset: 1620;
-      filter: drop-shadow(0 0 6px var(--topo-pulse-glow));
+    #ridge-layer-near {
+      top: -8vh;
+      height: 124vh;
     }
-
-    .topo-pulse-1 { animation: trailPulseTrace 14s linear infinite; }
-    .topo-pulse-2 { animation: trailPulseTrace 19s linear infinite 4.5s; }
-    .topo-pulse-3 { animation: trailPulseTrace 23s linear infinite 9.5s; }
 
     /* =====================================================================
-       HERO CONCENTRIC SUMMIT PEAK CONTOUR CLUSTER
+       HERO SOFT BREATHING ALPINE BLUE RADIAL GLOW
        ===================================================================== */
-    .hero-readability-vignette {
-      background: var(--hero-vignette);
+    @keyframes heroGlowBreathe {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+      50% { transform: translate(-50%, -50%) scale(1.09); opacity: 1; }
     }
 
-    @keyframes summitBreathe {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.86; }
-      50% { transform: translate(-50%, -50%) scale(1.035); opacity: 1; }
-    }
-
-    .hero-summit-cluster {
+    .hero-radial-glow {
       position: absolute;
       left: 50%;
       top: 50%;
+      width: 340px;
+      height: 220px;
+      background: var(--hero-glow);
+      filter: blur(22px);
       transform: translate(-50%, -50%);
-      animation: summitBreathe 12s ease-in-out infinite;
+      animation: heroGlowBreathe 8s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -317,13 +315,13 @@
       backdrop-filter: blur(24px) saturate(155%);
       -webkit-backdrop-filter: blur(24px) saturate(155%);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.55), var(--glass-highlight);
+      box-shadow: 0 24px 54px -14px rgba(10, 19, 28, 0.38), var(--glass-highlight);
     }
 
     .glass-card {
       background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow), var(--glass-highlight);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -382,13 +380,7 @@
 
     .nav-emblem-plate {
       background: var(--nav-logo-plate);
-      border: 1px solid rgba(75, 139, 120, 0.35);
-    }
-
-    .emblem-medallion {
-      background: var(--medallion-bg);
-      border: 1px solid var(--medallion-border);
-      box-shadow: var(--medallion-shadow);
+      border: 1px solid var(--nav-logo-border);
     }
 
     /* =====================================================================
@@ -411,7 +403,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent 0%, #33695A 20%, #7EE4C8 50%, #33695A 80%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, #192D40 20%, #8398AB 50%, #192D40 80%, transparent 100%);
       opacity: 0.95;
       pointer-events: none;
       z-index: 3;
@@ -477,7 +469,7 @@
     .philosophy-pillar.is-active .pillar-icon {
       transform: scale(1.08);
       border-color: var(--phil-spotlight-border);
-      box-shadow: 0 0 18px -4px rgba(82, 183, 155, 0.45), var(--glass-highlight);
+      box-shadow: 0 0 18px -4px rgba(131, 152, 171, 0.50), var(--glass-highlight);
     }
 
     .pillar-progress-track {
@@ -490,8 +482,12 @@
     .pillar-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #33695A, #7EE4C8);
+      background: linear-gradient(90deg, #192D40, #8398AB);
       border-radius: 9999px;
+    }
+
+    [data-theme="dark"] .pillar-progress-fill {
+      background: linear-gradient(90deg, #4A6A87, #B3C8DB);
     }
 
     @keyframes pillarProgress {
@@ -508,15 +504,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .topo-pulse-1,
-      .topo-pulse-2,
-      .topo-pulse-3,
-      .hero-summit-cluster,
+      .atmospheric-sheen,
+      .hero-radial-glow,
       .philosophy-pillar.is-active .pillar-progress-fill {
         animation: none !important;
-      }
-      .topo-pulse-path {
-        opacity: 0 !important;
       }
       .philosophy-pillar.is-active .pillar-progress-fill {
         width: 100%;
@@ -524,8 +515,7 @@
       #philosophy-spotlight {
         transition: none;
       }
-      #leaflet-topo-canvas,
-      #topo-ridge-parallax {
+      .ridge-layer {
         transform: none !important;
       }
     }
@@ -534,102 +524,106 @@
 <body id="top" class="relative min-h-screen overflow-x-hidden antialiased">
 
   <!-- =====================================================================
-       EXACT ALTITUDIAN INLINE SVG EMBLEM DEFINITION
-       3 concentric upper arches + 19 bilaterally symmetric lower dots
-       Pine-to-teal linear gradient (#1C4338 -> #33695A -> #4B8B78) + shadow
+       OFFICIAL 2026 ALTITUDIAN INLINE SVG SYMBOL
+       Three flowing, tapered mountain ridgelines with subtle 3D matte relief
+       Top & Bottom: Summit Navy (#192D40) | Middle: Alpine Blue (#8398AB)
        ===================================================================== -->
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
     <defs>
-      <linearGradient id="altitudian-grad" x1="15%" y1="88%" x2="85%" y2="12%">
-        <stop offset="0%" stop-color="#1C4338" />
-        <stop offset="50%" stop-color="#33695A" />
-        <stop offset="100%" stop-color="#4B8B78" />
+      <linearGradient id="ridge-navy-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:var(--logo-navy-hi)" />
+        <stop offset="50%" style="stop-color:var(--logo-navy-mid)" />
+        <stop offset="100%" style="stop-color:var(--logo-navy-lo)" />
       </linearGradient>
-      <filter id="altitudian-shadow" x="-15%" y="-15%" width="130%" height="135%">
-        <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#0B1815" flood-opacity="0.22" />
+      <linearGradient id="ridge-blue-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:var(--logo-blue-hi)" />
+        <stop offset="50%" style="stop-color:var(--logo-blue-mid)" />
+        <stop offset="100%" style="stop-color:var(--logo-blue-lo)" />
+      </linearGradient>
+      <filter id="altitudian-relief-shadow" x="-12%" y="-15%" width="124%" height="138%">
+        <feDropShadow dx="0" dy="3.2" stdDeviation="2.4" flood-color="#0A131C" flood-opacity="0.22" />
       </filter>
-      <symbol id="altitudian-emblem" viewBox="0 0 200 200">
-        <g filter="url(#altitudian-shadow)">
-          <!-- Upper Half: 3 Concentric Semicircular Arches -->
-          <g fill="none" stroke="url(#altitudian-grad)" stroke-width="11" stroke-linecap="round">
-            <path d="M 28 100 A 72 72 0 0 1 172 100" />
-            <path d="M 51 100 A 49 49 0 0 1 149 100" />
-            <path d="M 74 100 A 26 26 0 0 1 126 100" />
-          </g>
-          <!-- Lower Half: 19 Bilaterally Symmetric Circles (10 + 6 + 3) -->
-          <g fill="url(#altitudian-grad)">
-            <circle cx="30.8" cy="119.8" r="5.6" />
-            <circle cx="39.2" cy="138.6" r="5.6" />
-            <circle cx="52.7" cy="154.2" r="5.6" />
-            <circle cx="69.9" cy="165.4" r="5.6" />
-            <circle cx="89.7" cy="171.3" r="5.6" />
-            <circle cx="110.3" cy="171.3" r="5.6" />
-            <circle cx="130.1" cy="165.4" r="5.6" />
-            <circle cx="147.3" cy="154.2" r="5.6" />
-            <circle cx="160.8" cy="138.6" r="5.6" />
-            <circle cx="169.2" cy="119.8" r="5.6" />
-            <circle cx="54.9" cy="119.1" r="5.6" />
-            <circle cx="68.4" cy="137.4" r="5.6" />
-            <circle cx="88.6" cy="147.7" r="5.6" />
-            <circle cx="111.4" cy="147.7" r="5.6" />
-            <circle cx="131.6" cy="137.4" r="5.6" />
-            <circle cx="145.1" cy="119.1" r="5.6" />
-            <circle cx="80.0" cy="119.1" r="5.6" />
-            <circle cx="100.0" cy="127.2" r="5.6" />
-            <circle cx="120.0" cy="119.1" r="5.6" />
-          </g>
+      <symbol id="altitudian-ridgelines" viewBox="0 0 240 130">
+        <g filter="url(#altitudian-relief-shadow)">
+          <!-- Top Ridgeline: Thickest at asymmetric crest (~x=152), sharp tapered points -->
+          <path
+            fill="url(#ridge-navy-grad)"
+            d="M 18 86 C 72 68, 114 14, 152 14 C 184 14, 200 50, 224 72 C 198 58, 180 30, 152 30 C 118 30, 76 76, 18 86 Z"
+          />
+          <!-- Middle Ridgeline: Alpine Blue, flowing parallel with tapered ends -->
+          <path
+            fill="url(#ridge-blue-grad)"
+            d="M 10 102 C 68 88, 118 42, 156 42 C 184 42, 202 72, 222 90 C 198 78, 180 56, 156 56 C 122 56, 72 96, 10 102 Z"
+          />
+          <!-- Bottom Ridgeline: Shorter, tucked beneath middle ridge -->
+          <path
+            fill="url(#ridge-navy-grad)"
+            d="M 52 108 C 98 100, 126 70, 158 70 C 184 70, 204 92, 226 106 C 202 98, 182 84, 158 84 C 128 84, 100 106, 52 108 Z"
+          />
         </g>
       </symbol>
     </defs>
   </svg>
 
   <!-- =====================================================================
-       LAYER 0 (z-0): REAL CARTOGRAPHIC MAP TILES (ISOLATED FIXED WRAPPER)
+       FULL-PAGE LAYERED FLOWING MOUNTAIN RIDGELINES BACKGROUND (z-0)
+       100% Self-Contained SVG + Atmospheric Sheen + 3-Layer Scroll Parallax
        ===================================================================== -->
-  <div id="topo-bg-wrapper" aria-hidden="true">
-    <div id="leaflet-topo-canvas"></div>
-    <div id="topo-atmospheric-wash"></div>
-  </div>
+  <div id="ridgeline-backdrop" aria-hidden="true">
+    <!-- Slow-drifting atmospheric Alpine Blue / Glacier light sheen -->
+    <div class="atmospheric-sheen"></div>
 
-  <!-- =====================================================================
-       LAYER 1 (z-1): NON-REPEATING ORGANIC MOUNTAIN RIDGE OVERLAY
-       Single full-viewport 1440x1600 SVG + 3 Staggered Trail Pulses + Markers
-       ===================================================================== -->
-  <div id="topo-ridge-overlay" aria-hidden="true">
-    <div id="topo-ridge-parallax">
-      <svg class="w-full h-full" width="100%" height="100%" viewBox="0 0 1440 1600" fill="none" preserveAspectRatio="xMidYMid slice">
-        <!-- Intermediate Organic Mountain Ridge Contours -->
-        <g stroke="var(--topo-intermediate)" stroke-width="1.05" stroke-linecap="round">
-          <path d="M-80 140 C 160 85, 340 215, 595 162 C 850 108, 1060 228, 1295 148 C 1390 116, 1465 152, 1540 132" />
-          <path d="M-80 285 C 185 352, 390 225, 650 296 C 910 368, 1105 218, 1345 288 C 1430 312, 1485 268, 1540 282" />
-          <path d="M-80 495 C 210 422, 420 562, 695 488 C 960 416, 1145 554, 1375 478 C 1455 452, 1500 486, 1540 468" />
-          <path d="M-80 680 C 195 752, 415 628, 675 705 C 930 780, 1125 634, 1360 708 C 1445 734, 1495 685, 1540 702" />
-          <path d="M-80 910 C 215 835, 435 975, 710 902 C 975 832, 1165 968, 1390 892 C 1465 868, 1505 904, 1540 886" />
-          <path d="M-80 1135 C 200 1212, 425 1078, 690 1152 C 950 1224, 1140 1086, 1370 1162 C 1455 1188, 1500 1142, 1540 1156" />
-          <path d="M-80 1375 C 225 1300, 445 1442, 725 1368 C 990 1298, 1180 1434, 1405 1358 C 1475 1334, 1510 1368, 1540 1352" />
-        </g>
+    <!-- Layer 1: Distant Misty Peaks (slowest parallax, softest opacity) -->
+    <div id="ridge-layer-far" class="ridge-layer">
+      <svg class="w-full h-full" viewBox="0 0 1440 1000" fill="none" preserveAspectRatio="xMidYMax slice">
+        <path
+          d="M -60 660 C 180 610, 390 420, 620 410 C 810 402, 955 545, 1125 510 C 1265 480, 1360 365, 1520 430 L 1520 1060 L -60 1060 Z"
+          fill="var(--ridge-far-fill)"
+        />
+        <path
+          d="M -60 660 C 180 610, 390 420, 620 410 C 810 402, 955 545, 1125 510 C 1265 480, 1360 365, 1520 430"
+          stroke="var(--ridge-far-stroke)"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
 
-        <!-- Bolder Index Ridge Contours -->
-        <g stroke="var(--topo-index)" stroke-width="1.55" stroke-linecap="round">
-          <path d="M-80 212 C 175 152, 365 285, 622 228 C 880 172, 1082 292, 1320 215 C 1410 185, 1475 222, 1540 204" />
-          <path d="M-80 588 C 202 658, 418 532, 685 604 C 945 674, 1135 538, 1368 612 C 1450 638, 1498 592, 1540 606" />
-          <path d="M-80 1022 C 208 948, 430 1088, 700 1016 C 962 945, 1152 1080, 1380 1005 C 1460 980, 1502 1016, 1540 998" />
-          <path d="M-80 1460 C 215 1532, 435 1400, 708 1474 C 972 1544, 1160 1408, 1392 1482 C 1468 1506, 1508 1462, 1540 1476" />
-        </g>
+    <!-- Layer 2: Mid-Range Flowing Ridges (medium parallax, logo-inspired ribbon + crest highlight) -->
+    <div id="ridge-layer-mid" class="ridge-layer">
+      <svg class="w-full h-full" viewBox="0 0 1440 1000" fill="none" preserveAspectRatio="xMidYMax slice">
+        <path
+          d="M -60 790 C 240 745, 535 520, 885 505 C 1110 495, 1255 645, 1520 715 L 1520 1080 L -60 1080 Z"
+          fill="var(--ridge-mid-fill)"
+        />
+        <path
+          d="M -60 790 C 240 745, 535 520, 885 505 C 1110 495, 1255 645, 1520 715"
+          stroke="var(--ridge-mid-stroke)"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <!-- Flowing tapered secondary ridge ribbon echoing the 2026 logo -->
+        <path
+          d="M 80 770 C 380 715, 665 565, 920 560 C 1100 556, 1240 658, 1410 735 C 1235 676, 1095 592, 920 596 C 675 602, 390 735, 80 770 Z"
+          fill="var(--ridge-far-stroke)"
+          opacity="0.45"
+        />
+      </svg>
+    </div>
 
-        <!-- 3 Staggered Ambient Pine-Teal Trail Pulses (14s, 19s, 23s) -->
-        <path class="topo-pulse-path topo-pulse-1" d="M-80 212 C 175 152, 365 285, 622 228 C 880 172, 1082 292, 1320 215 C 1410 185, 1475 222, 1540 204" />
-        <path class="topo-pulse-path topo-pulse-2" d="M-80 588 C 202 658, 418 532, 685 604 C 945 674, 1135 538, 1368 612 C 1450 638, 1498 592, 1540 606" />
-        <path class="topo-pulse-path topo-pulse-3" d="M-80 1022 C 208 948, 430 1088, 700 1016 C 962 945, 1152 1080, 1380 1005 C 1460 980, 1502 1016, 1540 998" />
-
-        <!-- Subtle Cartographic Elevation Markers -->
-        <g>
-          <text x="148" y="232" class="topo-label-text">▲ 1407m</text>
-          <text x="1195" y="242" class="topo-label-text">▲ 2928m</text>
-          <text x="278" y="618" class="topo-label-text">▲ 2280m</text>
-          <text x="1032" y="622" class="topo-label-text">▲ 3422m</text>
-          <text x="1148" y="1034" class="topo-label-text">▲ 3952m</text>
-        </g>
+    <!-- Layer 3: Foreground Deep Ridges (slightly faster parallax, anchored softly toward lower viewport) -->
+    <div id="ridge-layer-near" class="ridge-layer">
+      <svg class="w-full h-full" viewBox="0 0 1440 1000" fill="none" preserveAspectRatio="xMidYMax slice">
+        <path
+          d="M -60 885 C 210 855, 430 695, 725 690 C 975 686, 1175 825, 1520 860 L 1520 1120 L -60 1120 Z"
+          fill="var(--ridge-near-fill)"
+        />
+        <path
+          d="M -60 885 C 210 855, 430 695, 725 690 C 975 686, 1175 825, 1520 860"
+          stroke="var(--ridge-near-stroke)"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
       </svg>
     </div>
   </div>
@@ -639,14 +633,14 @@
        ===================================================================== -->
   <header class="glass-nav sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Left: Emblem inside frosted plate + Wordmark -->
+      <!-- Left: Glacier White frosted badge with 3-ridgeline emblem + Comfortaa Bold Wordmark -->
       <a href="#top" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
-        <span class="nav-emblem-plate w-9 h-9 rounded-xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
-          <svg class="w-7 h-7" aria-hidden="true">
-            <use href="#altitudian-emblem"></use>
+        <span class="nav-emblem-plate logo-fixed-colors w-10 h-9 rounded-xl flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105 px-1">
+          <svg class="w-8 h-5" aria-hidden="true">
+            <use href="#altitudian-ridgelines"></use>
           </svg>
         </span>
-        <span class="text-lg font-semibold tracking-tight text-t-primary">Altitudian</span>
+        <span class="font-brand text-lg text-t-primary">Altitudian</span>
       </a>
 
       <!-- Center: 3 Clean Items (Apps Dropdown, Explore, About) -->
@@ -680,7 +674,7 @@
               </span>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-t-primary group-hover:text-t-accent transition-colors">Wayfinder</p>
-                <p class="text-xs text-t-muted">Interactive Trail Explorer</p>
+                <p class="text-xs text-t-muted">Interactive Global Trail Explorer</p>
               </div>
             </a>
 
@@ -692,7 +686,7 @@
               </span>
               <div class="min-w-0">
                 <p class="text-sm font-semibold text-t-primary group-hover:text-t-accent transition-colors">Waypoints</p>
-                <p class="text-xs text-t-muted">Personal Hiking Journal</p>
+                <p class="text-xs text-t-muted">Personal Expedition Journal</p>
               </div>
             </a>
 
@@ -736,15 +730,15 @@
           type="button"
           aria-label="Toggle Dark and Light Glass theme"
           title="Switch Dark / Light Glass"
-          class="glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/50"
+          class="glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-400/50"
         >
-          <svg id="theme-icon-sun" class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="theme-icon-sun" class="w-4 h-4 text-t-accent hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
           </svg>
-          <svg id="theme-icon-moon" class="w-4 h-4 text-t-accent hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="theme-icon-moon" class="w-4 h-4 text-t-accent" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
           </svg>
-          <span id="theme-toggle-label">Light Glass</span>
+          <span id="theme-toggle-label">Dark Glass</span>
         </button>
 
         <button
@@ -769,8 +763,8 @@
     <div id="mobile-drawer" class="hidden md:hidden glass-nav px-5 pt-3 pb-5 border-t border-t-divider">
       <div class="flex flex-col space-y-1 text-sm font-medium">
         <p class="px-3 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-t-muted">Web Apps</p>
-        <a href="./altitudian_wayfinder.html" class="mobile-nav-link px-3 py-2.5 rounded-xl text-t-primary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Wayfinder — Interactive Trail Explorer</a>
-        <a href="./altitudian_waypoints.html" class="mobile-nav-link px-3 py-2.5 rounded-xl text-t-primary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Waypoints — Personal Hiking Journal</a>
+        <a href="./altitudian_wayfinder.html" class="mobile-nav-link px-3 py-2.5 rounded-xl text-t-primary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Wayfinder — Interactive Global Trail Explorer</a>
+        <a href="./altitudian_waypoints.html" class="mobile-nav-link px-3 py-2.5 rounded-xl text-t-primary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Waypoints — Personal Expedition Journal</a>
         <a href="./altitudian_wayframes.html" class="mobile-nav-link px-3 py-2.5 rounded-xl text-t-primary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Wayframes — Photography &amp; Landscapes</a>
         <a href="#upcoming" class="mobile-nav-link px-3 py-2.5 rounded-xl text-t-secondary hover:bg-[var(--glass-bg-hover)] hover:text-t-accent">Upcoming Tools</a>
 
@@ -787,60 +781,16 @@
          SECTION 2: HERO (#top)
          =================================================================== -->
     <section class="relative overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-20">
-      <!-- Soft Radial Editorial Vignette Behind Hero Text -->
-      <div class="pointer-events-none absolute inset-0 hero-readability-vignette" aria-hidden="true"></div>
-
-      <!-- Centered Hero Content -->
       <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
-        <!-- Concentric "Summit Peak" Contour Cluster Centered Behind Emblem -->
-        <div class="relative inline-flex items-center justify-center mb-7">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 420 420"
-            fill="none"
-            class="hero-summit-cluster w-[300px] h-[300px] sm:w-[380px] sm:h-[380px]"
-          >
-            <!-- 7 Nested Organic Topographic Summit Rings -->
-            <g stroke="var(--summit-ring-stroke)" stroke-width="1.15">
-              <path d="M210 22 C 304 18, 392 88, 398 188 C 404 290, 326 392, 214 398 C 102 404, 24 316, 22 212 C 20 108, 116 26, 210 22 Z" />
-              <path d="M210 48 C 292 46, 368 106, 372 192 C 376 280, 310 366, 214 372 C 118 378, 48 302, 48 212 C 48 122, 128 50, 210 48 Z" />
-              <path d="M210 74 C 280 72, 342 124, 346 196 C 350 270, 294 340, 214 344 C 134 348, 74 286, 74 210 C 74 134, 140 76, 210 74 Z" />
-              <path d="M210 102 C 266 100, 316 142, 320 200 C 324 258, 276 314, 212 318 C 148 322, 100 272, 100 210 C 100 148, 154 104, 210 102 Z" />
-              <path d="M210 128 C 254 128, 292 160, 294 204 C 296 248, 260 288, 212 290 C 164 292, 126 256, 126 210 C 126 164, 166 128, 210 128 Z" />
-              <path d="M210 152 C 242 152, 268 176, 270 206 C 272 238, 246 264, 212 266 C 178 268, 152 242, 152 210 C 152 178, 178 152, 210 152 Z" />
-              <path d="M210 172 C 232 172, 248 188, 250 208 C 252 228, 234 246, 212 248 C 190 250, 172 232, 172 210 C 172 188, 188 172, 210 172 Z" />
-            </g>
-
-            <!-- Thicker Dashed Index Contour Ring -->
-            <path
-              d="M210 88 C 274 86, 330 132, 334 198 C 338 264, 286 328, 214 332 C 142 336, 86 280, 86 210 C 86 140, 146 90, 210 88 Z"
-              stroke="var(--summit-index-stroke)"
-              stroke-width="1.65"
-              stroke-dasharray="8 6"
-            />
-
-            <!-- Radial Elevation Ticks -->
-            <g stroke="var(--summit-index-stroke)" stroke-width="1.3" stroke-linecap="round">
-              <line x1="210" y1="8" x2="210" y2="20" />
-              <line x1="210" y1="400" x2="210" y2="412" />
-              <line x1="8" y1="210" x2="20" y2="210" />
-              <line x1="400" y1="210" x2="412" y2="210" />
-              <line x1="68" y1="68" x2="77" y2="77" />
-              <line x1="343" y1="343" x2="352" y2="352" />
-              <line x1="352" y1="68" x2="343" y2="77" />
-              <line x1="77" y1="343" x2="68" y2="352" />
-            </g>
+        <!-- Unboxed 3-Ridgeline Logo Floating Over Soft Breathing Alpine Blue Radial Glow -->
+        <div class="relative inline-flex items-center justify-center mb-5 py-3">
+          <div class="hero-radial-glow" aria-hidden="true"></div>
+          <svg class="relative z-10 w-44 sm:w-56 h-auto" viewBox="0 0 240 130" aria-label="Altitudian Three-Ridgeline Symbol">
+            <use href="#altitudian-ridgelines"></use>
           </svg>
-
-          <!-- Emblem Medallion -->
-          <div class="emblem-medallion relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-3xl flex items-center justify-center">
-            <svg class="w-16 h-16 sm:w-20 sm:h-20" aria-label="Altitudian Emblem">
-              <use href="#altitudian-emblem"></use>
-            </svg>
-          </div>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-t-primary">
+        <h1 class="font-brand text-4xl sm:text-5xl md:text-6xl text-t-primary">
           Altitudian
         </h1>
 
@@ -877,7 +827,7 @@
     <section id="philosophy" aria-label="Brand Philosophy" class="pt-0 pb-14 sm:pb-20 scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div id="philosophy-stage" class="philosophy-stage rounded-3xl overflow-hidden p-3 sm:p-4">
-          <!-- Cursor-following radial pine-teal glow overlay -->
+          <!-- Cursor-following radial Alpine Blue glow overlay -->
           <div class="philosophy-cursor-glow" aria-hidden="true"></div>
 
           <!-- 3-Column Interactive Grid + Gliding Spotlight Pill -->
@@ -890,7 +840,7 @@
               type="button"
               data-pillar-index="0"
               aria-pressed="true"
-              class="philosophy-pillar is-active text-left rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/50"
+              class="philosophy-pillar is-active text-left rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-400/50"
             >
               <div>
                 <div class="flex items-center justify-between gap-3 mb-4">
@@ -918,7 +868,7 @@
               type="button"
               data-pillar-index="1"
               aria-pressed="false"
-              class="philosophy-pillar text-left rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/50"
+              class="philosophy-pillar text-left rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-400/50"
             >
               <div>
                 <div class="flex items-center justify-between gap-3 mb-4">
@@ -947,7 +897,7 @@
               type="button"
               data-pillar-index="2"
               aria-pressed="false"
-              class="philosophy-pillar text-left rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/50"
+              class="philosophy-pillar text-left rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-400/50"
             >
               <div>
                 <div class="flex items-center justify-between gap-3 mb-4">
@@ -1002,9 +952,9 @@
 
               <div>
                 <h3 class="text-xl sm:text-2xl font-semibold text-t-primary group-hover:text-t-accent transition-colors">Wayfinder</h3>
-                <p class="text-xs font-medium text-t-accent mt-0.5">Interactive Hiking Trail Explorer</p>
+                <p class="text-xs font-medium text-t-accent mt-0.5">Interactive Global Trail Explorer</p>
                 <p class="mt-3 text-sm text-t-secondary leading-relaxed">
-                  Interactive hiking trail explorer with topographic maps, synced elevation profiles, trail markers, and GPX/KML tools.
+                  Topographic maps, synced elevation profiles, trail markers, and GPX/KML import &amp; export for planning and inspecting mountain routes.
                 </p>
               </div>
             </div>
@@ -1028,9 +978,9 @@
 
               <div>
                 <h3 class="text-xl sm:text-2xl font-semibold text-t-primary group-hover:text-t-accent transition-colors">Waypoints</h3>
-                <p class="text-xs font-medium text-t-accent mt-0.5">Personal Hiking Journal</p>
+                <p class="text-xs font-medium text-t-accent mt-0.5">Personal Expedition Journal</p>
                 <p class="mt-3 text-sm text-t-secondary leading-relaxed">
-                  Personal local-first hiking journal with structured field notes, GPX elevation profiles, country &amp; series tracking, and photo galleries.
+                  Local-first multi-country hiking logs with elevation profiles, gear notes, personal reflections, and portable JSON backup.
                 </p>
               </div>
             </div>
@@ -1047,8 +997,7 @@
           <div class="flex items-start sm:items-center gap-3">
             <span class="glass-pill px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.14em] shrink-0 mt-0.5 sm:mt-0">Expanding Suite</span>
             <p class="text-xs sm:text-sm text-t-secondary">
-              <a href="./altitudian_wayframes.html" class="font-semibold text-t-primary hover:text-t-accent underline decoration-emerald-500/40 underline-offset-4 transition-colors">Wayframes</a>
-              and new mountaineering web apps will be added soon to support planning, route analysis, and alpine preparation.
+              New web apps—including <a href="./altitudian_wayframes.html" class="font-semibold text-t-primary hover:text-t-accent underline decoration-[#8398AB]/50 underline-offset-4 transition-colors">Wayframes</a> and dedicated mountaineering utilities—are being added soon.
             </p>
           </div>
           <a href="#upcoming" class="text-xs font-semibold text-t-accent hover:underline shrink-0">View Roadmap →</a>
@@ -1104,7 +1053,7 @@
               </div>
               <div>
                 <h3 class="text-lg font-semibold text-t-primary group-hover:text-t-accent transition-colors">Wayfinder</h3>
-                <p class="text-xs font-medium text-t-accent mt-0.5">Interactive Trail Explorer</p>
+                <p class="text-xs font-medium text-t-accent mt-0.5">Interactive Global Trails</p>
                 <p class="mt-2 text-xs sm:text-sm text-t-secondary leading-relaxed">
                   Topographic trail maps, synced elevation profiles, trail markers, and GPX/KML route tools.
                 </p>
@@ -1127,7 +1076,7 @@
               </div>
               <div>
                 <h3 class="text-lg font-semibold text-t-primary group-hover:text-t-accent transition-colors">Waypoints</h3>
-                <p class="text-xs font-medium text-t-accent mt-0.5">Personal Hiking Journal</p>
+                <p class="text-xs font-medium text-t-accent mt-0.5">Personal Expedition Journal</p>
                 <p class="mt-2 text-xs sm:text-sm text-t-secondary leading-relaxed">
                   Detailed hiking accounts, environmental conditions, gear notes, and personal reflections.
                 </p>
@@ -1174,7 +1123,7 @@
               </div>
               <div>
                 <h3 class="text-lg font-semibold text-t-primary group-hover:text-t-accent transition-colors">Regional &amp; Historic Trails</h3>
-                <p class="text-xs font-medium text-t-accent mt-0.5">Woodland paths, remote trails &amp; local series</p>
+                <p class="text-xs font-medium text-t-accent mt-0.5">Woodland Paths &amp; Local Series</p>
                 <p class="mt-2 text-xs sm:text-sm text-t-secondary leading-relaxed">
                   Forest trails, remote heritage corridors, and local hiking series that build endurance and trail discipline.
                 </p>
@@ -1197,7 +1146,7 @@
               </div>
               <div>
                 <h3 class="text-lg font-semibold text-t-primary group-hover:text-t-accent transition-colors">Alpine &amp; High-Altitude Pursuits</h3>
-                <p class="text-xs font-medium text-t-accent mt-0.5">Baiyue, major summits &amp; international peaks</p>
+                <p class="text-xs font-medium text-t-accent mt-0.5">Major Summits &amp; Global Peaks</p>
                 <p class="mt-2 text-xs sm:text-sm text-t-secondary leading-relaxed">
                   Taiwan Baiyue, Philippine major climbs, and ambitious high-altitude mountain expeditions.
                 </p>
@@ -1225,17 +1174,17 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Left Column (lg:col-span-7): Full Brand Narrative -->
           <article class="lg:col-span-7 glass-card relative overflow-hidden rounded-3xl p-7 sm:p-10 space-y-5">
-            <!-- Faint Topographic Corner Watermark -->
+            <!-- Subtle Flowing Ridgeline SVG Watermark in Top-Right Corner -->
             <svg
               aria-hidden="true"
-              viewBox="0 0 320 240"
+              viewBox="0 0 260 150"
               fill="none"
-              class="pointer-events-none absolute -top-6 -right-6 w-64 h-48 opacity-45"
+              class="pointer-events-none absolute -top-2 -right-4 w-64 h-40 opacity-50"
             >
-              <g stroke="var(--topo-index)" stroke-width="1.2">
-                <path d="M40 20 C 120 10, 210 35, 290 95 C 330 125, 280 190, 200 185 C 120 180, 35 120, 40 20 Z" />
-                <path d="M85 45 C 145 38, 210 58, 260 100 C 288 124, 250 165, 195 160 C 140 156, 80 110, 85 45 Z" />
-                <path d="M130 72 C 170 68, 212 82, 238 108 C 254 124, 228 144, 192 140 C 156 136, 124 106, 130 72 Z" />
+              <g stroke="var(--watermark-stroke)" stroke-width="1.5" stroke-linecap="round">
+                <path d="M 10 96 C 68 78, 114 20, 158 20 C 192 20, 212 58, 244 82" />
+                <path d="M 0 116 C 64 100, 118 50, 162 50 C 194 50, 214 82, 246 102" />
+                <path d="M 42 128 C 96 118, 130 82, 166 82 C 194 82, 216 106, 248 122" />
               </g>
             </svg>
 
@@ -1252,7 +1201,7 @@
             </p>
 
             <p class="relative text-sm sm:text-base text-t-secondary leading-[1.8]">
-              The journey begins in Taiwan, with the <strong class="font-semibold text-t-primary">Taiwan Hiking Series (台灣健行系列)</strong> and <strong class="font-semibold text-t-primary">Taiwan Xiao Baiyue Series (台灣小百岳系列)</strong>. These explorations form the foundation of a progressive mountaineering pursuit, building the endurance, technical awareness, navigation skills, and mountain discipline necessary for more demanding objectives. Beyond these initial milestones lies the aspiration of exploring the <strong class="font-semibold text-t-primary">Taiwan Baiyue (台灣百岳)</strong>, with each expedition bringing new challenges, perspectives, and opportunities for growth. From these foundations in Taiwan, the chronicle expands across the <strong class="font-semibold text-t-primary">Philippines</strong> and future international mountain ranges, embracing diverse terrains, elevations, and alpine cultures.
+              The journey begins in Taiwan, with the <strong class="font-semibold text-t-primary">Taiwan Hiking Series (台灣健行系列)</strong> and <strong class="font-semibold text-t-primary">Taiwan Xiao Baiyue Series (台灣小百岳系列)</strong>. These explorations form the foundation of a progressive mountaineering pursuit, building the endurance, technical awareness, navigation skills, and mountain discipline necessary for more demanding objectives. Beyond these initial milestones lies the aspiration of exploring the <strong class="font-semibold text-t-primary">Taiwan Baiyue (台灣百岳)</strong>, with each expedition bringing new challenges, perspectives, and opportunities for growth. From this foundation, the pursuit continues outward—extending to the mountain ranges of the <strong class="font-semibold text-t-primary">Philippines</strong> and future international expeditions across distant alpine horizons.
             </p>
 
             <p class="relative text-sm sm:text-base text-t-secondary leading-[1.8]">
@@ -1273,7 +1222,7 @@
 
           <!-- Right Column (lg:col-span-5, sticky): Stacked Progression Path + Active Horizons -->
           <aside class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-            <!-- Card 1: Country-Agnostic Mountaineering Progression Path -->
+            <!-- Card 1: Country-Agnostic Mountaineering Progression Path (Per-Step Flex Rail) -->
             <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-6">
               <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-t-accent">Mountaineering Progression Path</p>
 
@@ -1281,8 +1230,8 @@
                 <!-- Step 01 -->
                 <li class="flex gap-4">
                   <div class="flex flex-col items-center shrink-0">
-                    <span class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 shadow-[0_0_16px_-4px_rgba(82,183,155,0.45)]">01</span>
-                    <span aria-hidden="true" class="w-[1.5px] flex-1 my-2 rounded-full bg-gradient-to-b from-[#4B8B78]/70 to-[#4B8B78]/20"></span>
+                    <span class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 shadow-[0_0_16px_-4px_rgba(131,152,171,0.45)]">01</span>
+                    <span aria-hidden="true" class="w-[1.5px] flex-1 my-2 rounded-full bg-gradient-to-b from-[#8398AB]/70 to-[#8398AB]/20"></span>
                   </div>
                   <div class="pb-6 pt-0.5">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-t-muted">Foundation</p>
@@ -1294,8 +1243,8 @@
                 <!-- Step 02 -->
                 <li class="flex gap-4">
                   <div class="flex flex-col items-center shrink-0">
-                    <span class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 shadow-[0_0_16px_-4px_rgba(82,183,155,0.45)]">02</span>
-                    <span aria-hidden="true" class="w-[1.5px] flex-1 my-2 rounded-full bg-gradient-to-b from-[#4B8B78]/70 to-[#4B8B78]/20"></span>
+                    <span class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 shadow-[0_0_16px_-4px_rgba(131,152,171,0.45)]">02</span>
+                    <span aria-hidden="true" class="w-[1.5px] flex-1 my-2 rounded-full bg-gradient-to-b from-[#8398AB]/70 to-[#8398AB]/20"></span>
                   </div>
                   <div class="pb-6 pt-0.5">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-t-muted">Milestone</p>
@@ -1307,8 +1256,8 @@
                 <!-- Step 03 -->
                 <li class="flex gap-4">
                   <div class="flex flex-col items-center shrink-0">
-                    <span class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 shadow-[0_0_16px_-4px_rgba(82,183,155,0.45)]">03</span>
-                    <span aria-hidden="true" class="w-[1.5px] flex-1 my-2 rounded-full bg-gradient-to-b from-[#4B8B78]/70 to-[#4B8B78]/20"></span>
+                    <span class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 shadow-[0_0_16px_-4px_rgba(131,152,171,0.45)]">03</span>
+                    <span aria-hidden="true" class="w-[1.5px] flex-1 my-2 rounded-full bg-gradient-to-b from-[#8398AB]/70 to-[#8398AB]/20"></span>
                   </div>
                   <div class="pb-6 pt-0.5">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-t-muted">Aspiration</p>
@@ -1320,7 +1269,7 @@
                 <!-- Step 04 (no trailing connector) -->
                 <li class="flex gap-4">
                   <div class="flex flex-col items-center shrink-0">
-                    <span class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 shadow-[0_0_16px_-4px_rgba(82,183,155,0.45)]">04</span>
+                    <span class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 shadow-[0_0_16px_-4px_rgba(131,152,171,0.45)]">04</span>
                   </div>
                   <div class="pb-0 pt-0.5">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-t-muted">Horizon</p>
@@ -1341,21 +1290,21 @@
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-t-divider">
                   <div class="flex items-start gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 mt-1.5 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.75)]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#192D40] mt-1.5 shrink-0 ring-2 ring-[#8398AB]/45"></span>
                     <div>
-                      <p class="text-sm font-semibold text-t-primary">Taiwan — Home Base</p>
-                      <p class="text-xs text-t-secondary mt-0.5">Hiking Series, 小百岳 &amp; 百岳</p>
+                      <p class="text-sm font-semibold text-t-primary">Taiwan</p>
+                      <p class="text-xs text-t-secondary mt-0.5">Hiking Series · 小百岳 · 百岳</p>
                     </div>
                   </div>
-                  <span class="glass-pill px-2.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0">Active</span>
+                  <span class="glass-pill px-2.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0">Home Base</span>
                 </div>
 
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-t-divider">
                   <div class="flex items-start gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-teal-400 mt-1.5 shrink-0 shadow-[0_0_8px_rgba(45,212,191,0.75)]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#8398AB] mt-1.5 shrink-0 ring-2 ring-[#8398AB]/35"></span>
                     <div>
-                      <p class="text-sm font-semibold text-t-primary">Philippines — Major Climbs</p>
-                      <p class="text-xs text-t-secondary mt-0.5">Cordilleras &amp; High Summits</p>
+                      <p class="text-sm font-semibold text-t-primary">Philippines</p>
+                      <p class="text-xs text-t-secondary mt-0.5">Major Climbs &amp; Highest Peaks</p>
                     </div>
                   </div>
                   <span class="glass-pill px-2.5 py-0.5 rounded-full text-[10px] font-semibold shrink-0">Active</span>
@@ -1363,10 +1312,10 @@
 
                 <div class="flex items-start justify-between gap-3">
                   <div class="flex items-start gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-sky-400 mt-1.5 shrink-0 shadow-[0_0_8px_rgba(56,189,248,0.75)]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#8398AB]/60 mt-1.5 shrink-0"></span>
                     <div>
-                      <p class="text-sm font-semibold text-t-primary">International — Global Ranges</p>
-                      <p class="text-xs text-t-secondary mt-0.5">Future Alpine Expeditions</p>
+                      <p class="text-sm font-semibold text-t-primary">International</p>
+                      <p class="text-xs text-t-secondary mt-0.5">Global Alpine Expeditions</p>
                     </div>
                   </div>
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium border border-t-divider text-t-muted shrink-0">Upcoming</span>
@@ -1384,10 +1333,10 @@
     <section id="upcoming" class="py-12 sm:py-16 scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
         <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-t-accent">Roadmap</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-t-accent">In Development</p>
           <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-t-primary">Upcoming Tools</h2>
           <p class="mt-2 text-sm sm:text-base text-t-secondary">
-            Future utilities in development to expand the Altitudian web suite for mountain preparation and post-hike analysis.
+            New web utilities joining the Altitudian suite soon for mountain preparation, route analysis, and alpine safety.
           </p>
         </div>
 
@@ -1405,7 +1354,7 @@
               </div>
               <h3 class="text-base sm:text-lg font-semibold text-t-primary">Pack &amp; Gear Planner</h3>
               <p class="text-xs sm:text-sm text-t-secondary leading-relaxed">
-                Base weight &amp; alpine layering checklists tailored for dayhikes and multi-day summits.
+                Base weight tracking, seasonal layering checklists &amp; alpine kit presets.
               </p>
             </div>
           </div>
@@ -1423,7 +1372,7 @@
               </div>
               <h3 class="text-base sm:text-lg font-semibold text-t-primary">GPX Route Analyzer</h3>
               <p class="text-xs sm:text-sm text-t-secondary leading-relaxed">
-                Grade heatmaps, splits &amp; pacing estimates for deeper post-hike and pre-trip analysis.
+                Grade breakdown, pacing estimates, ascent splits &amp; waypoint inspection.
               </p>
             </div>
           </div>
@@ -1441,7 +1390,7 @@
               </div>
               <h3 class="text-base sm:text-lg font-semibold text-t-primary">Alpine Weather &amp; Elevation Briefing</h3>
               <p class="text-xs sm:text-sm text-t-secondary leading-relaxed">
-                Summit wind chill &amp; cloud-sea forecasts to plan safe alpine departure windows.
+                Summit wind chill, freezing level &amp; trailhead conditions overview.
               </p>
             </div>
           </div>
@@ -1459,11 +1408,11 @@
         <!-- Col 1: Brand + Slogan + Social Icons -->
         <div class="md:col-span-6 space-y-4">
           <a href="#top" class="inline-flex items-center gap-2.5">
-            <span class="nav-emblem-plate w-9 h-9 rounded-xl flex items-center justify-center shadow-sm">
-              <svg class="w-7 h-7" aria-hidden="true"><use href="#altitudian-emblem"></use></svg>
+            <span class="nav-emblem-plate logo-fixed-colors w-10 h-9 rounded-xl flex items-center justify-center shadow-sm px-1">
+              <svg class="w-8 h-5" aria-hidden="true"><use href="#altitudian-ridgelines"></use></svg>
             </span>
             <div>
-              <p class="text-base font-semibold tracking-tight text-t-primary">Altitudian</p>
+              <p class="font-brand text-base text-t-primary">Altitudian</p>
               <p class="text-xs text-t-muted">Driven by Altitude. Defined by Character.</p>
             </div>
           </a>
@@ -1483,18 +1432,6 @@
               </svg>
             </a>
 
-            <!-- Strava -->
-            <a
-              href="#"
-              aria-label="Altitudian on Strava"
-              title="Strava"
-              class="glass-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center text-t-secondary hover:text-t-accent"
-            >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066l-2.084 4.116zm-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169l.747-1.483z" />
-              </svg>
-            </a>
-
             <!-- Instagram -->
             <a
               href="#"
@@ -1506,6 +1443,18 @@
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+
+            <!-- Strava -->
+            <a
+              href="#"
+              aria-label="Altitudian on Strava"
+              title="Strava"
+              class="glass-btn-secondary w-9 h-9 rounded-xl flex items-center justify-center text-t-secondary hover:text-t-accent"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066l-2.084 4.116zm-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169l.747-1.483z" />
               </svg>
             </a>
 
@@ -1546,19 +1495,13 @@
         </div>
       </div>
 
-      <!-- Bottom Bar -->
+      <!-- Bottom Bar (zero external map attributions) -->
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-t-muted">
         <p>© 2026 Altitudian · Ascend with Discipline. Explore with Humility. Grow with Purpose.</p>
-        <div class="flex items-center gap-4 text-[11px] text-t-muted">
-          <span>Map tiles © Esri / OpenTopoMap</span>
-          <a href="#top" class="hover:text-t-accent transition-colors font-medium">Back to top ↑</a>
-        </div>
+        <a href="#top" class="hover:text-t-accent transition-colors font-medium">Back to top ↑</a>
       </div>
     </div>
   </footer>
-
-  <!-- Leaflet 1.9.4 JS (no integrity/crossorigin for sandboxed preview stability) -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <!-- =====================================================================
        SAFE VANILLA JAVASCRIPT (DOMContentLoaded + NULL CHECKS + GUARDS)
@@ -1571,62 +1514,7 @@
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* -------------------------------------------------------------------
-         1. REAL CARTOGRAPHIC TOPOGRAPHIC MAP TILES (LEAFLET, NON-INTERACTIVE)
-         ------------------------------------------------------------------- */
-      var mapCanvas = document.getElementById('leaflet-topo-canvas');
-      if (mapCanvas && typeof L !== 'undefined') {
-        try {
-          var bgMap = L.map(mapCanvas, {
-            center: [23.82, 121.05],
-            zoom: 11,
-            zoomControl: false,
-            attributionControl: false,
-            dragging: false,
-            scrollWheelZoom: false,
-            doubleClickZoom: false,
-            boxZoom: false,
-            keyboard: false,
-            touchZoom: false,
-            tap: false
-          });
-
-          var fallbackActivated = false;
-          var primaryLayer = L.tileLayer(
-            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-            { maxZoom: 17 }
-          );
-
-          primaryLayer.on('tileerror', function () {
-            if (fallbackActivated) return;
-            fallbackActivated = true;
-            try {
-              bgMap.removeLayer(primaryLayer);
-              L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-                maxZoom: 17
-              }).addTo(bgMap);
-            } catch (err) {
-              // Fail silently if offline
-            }
-          });
-
-          primaryLayer.addTo(bgMap);
-
-          window.addEventListener(
-            'resize',
-            function () {
-              try {
-                bgMap.invalidateSize();
-              } catch (err) {}
-            },
-            { passive: true }
-          );
-        } catch (err) {
-          // Page renders cleanly with CSS canvas & organic ridge overlay if Leaflet fails
-        }
-      }
-
-      /* -------------------------------------------------------------------
-         2. DARK / LIGHT GLASS THEME TOGGLE (SYNCED ACROSS BOTH KEYS)
+         1. DARK / LIGHT GLASS THEME TOGGLE (SYNCED ACROSS BOTH KEYS)
          ------------------------------------------------------------------- */
       var themeBtn = document.getElementById('btn-theme-toggle');
       var sunIcon = document.getElementById('theme-icon-sun');
@@ -1634,7 +1522,7 @@
       var themeLabel = document.getElementById('theme-toggle-label');
 
       function syncThemeUI() {
-        var current = document.documentElement.getAttribute('data-theme') || 'dark';
+        var current = document.documentElement.getAttribute('data-theme') || 'light';
         var isLight = current === 'light';
         if (sunIcon) sunIcon.classList.toggle('hidden', isLight);
         if (moonIcon) moonIcon.classList.toggle('hidden', !isLight);
@@ -1643,8 +1531,8 @@
 
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
-          var current = document.documentElement.getAttribute('data-theme') || 'dark';
-          var next = current === 'dark' ? 'light' : 'dark';
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'light' ? 'dark' : 'light';
           document.documentElement.setAttribute('data-theme', next);
           try {
             localStorage.setItem('altitudian-glass-theme', next);
@@ -1658,7 +1546,7 @@
       syncThemeUI();
 
       /* -------------------------------------------------------------------
-         3. APPS DROPDOWN (CLICK-TO-TOGGLE, OUTSIDE CLICK, ESCAPE)
+         2. APPS DROPDOWN (CLICK-TO-TOGGLE, OUTSIDE CLICK, ESCAPE)
          ------------------------------------------------------------------- */
       var dropdownWrap = document.getElementById('apps-dropdown-wrap');
       var dropdownBtn = document.getElementById('btn-apps-dropdown');
@@ -1701,7 +1589,7 @@
       }
 
       /* -------------------------------------------------------------------
-         4. MOBILE NAVIGATION DRAWER
+         3. MOBILE NAVIGATION DRAWER
          ------------------------------------------------------------------- */
       var mobileBtn = document.getElementById('btn-mobile-menu');
       var mobileDrawer = document.getElementById('mobile-drawer');
@@ -1730,26 +1618,32 @@
       }
 
       /* -------------------------------------------------------------------
-         5. SUBTLE CLAMPED SCROLL PARALLAX (MAP TILES + RIDGE OVERLAY)
+         4. CLAMPED 3-LAYER SCROLL PARALLAX FOR MOUNTAIN RIDGELINES
+         Closer ridges shift slightly faster than distant misty peaks
          ------------------------------------------------------------------- */
-      var ridgeParallax = document.getElementById('topo-ridge-parallax');
+      var ridgeFar = document.getElementById('ridge-layer-far');
+      var ridgeMid = document.getElementById('ridge-layer-mid');
+      var ridgeNear = document.getElementById('ridge-layer-near');
 
-      if ((mapCanvas || ridgeParallax) && !prefersReducedMotion) {
+      if ((ridgeFar || ridgeMid || ridgeNear) && !prefersReducedMotion) {
         var parallaxTicking = false;
 
-        function updateParallax() {
+        function updateRidgeParallax() {
           var scrollY = window.scrollY || window.pageYOffset || 0;
-          var maxMapShift = window.innerHeight * 0.08;
-          var maxRidgeShift = window.innerHeight * 0.11;
+          var vh = window.innerHeight || 800;
 
-          var mapOffset = Math.min(scrollY * 0.035, maxMapShift);
-          var ridgeOffset = Math.min(scrollY * 0.065, maxRidgeShift);
+          var farShift = Math.min(scrollY * 0.025, vh * 0.05);
+          var midShift = Math.min(scrollY * 0.055, vh * 0.10);
+          var nearShift = Math.min(scrollY * 0.09, vh * 0.15);
 
-          if (mapCanvas) {
-            mapCanvas.style.transform = 'translate3d(0, ' + (-mapOffset).toFixed(1) + 'px, 0)';
+          if (ridgeFar) {
+            ridgeFar.style.transform = 'translate3d(0, ' + (-farShift).toFixed(1) + 'px, 0)';
           }
-          if (ridgeParallax) {
-            ridgeParallax.style.transform = 'translate3d(0, ' + (-ridgeOffset).toFixed(1) + 'px, 0)';
+          if (ridgeMid) {
+            ridgeMid.style.transform = 'translate3d(0, ' + (-midShift).toFixed(1) + 'px, 0)';
+          }
+          if (ridgeNear) {
+            ridgeNear.style.transform = 'translate3d(0, ' + (-nearShift).toFixed(1) + 'px, 0)';
           }
           parallaxTicking = false;
         }
@@ -1759,17 +1653,17 @@
           function () {
             if (!parallaxTicking) {
               parallaxTicking = true;
-              requestAnimationFrame(updateParallax);
+              requestAnimationFrame(updateRidgeParallax);
             }
           },
           { passive: true }
         );
-        window.addEventListener('resize', updateParallax, { passive: true });
-        updateParallax();
+        window.addEventListener('resize', updateRidgeParallax, { passive: true });
+        updateRidgeParallax();
       }
 
       /* -------------------------------------------------------------------
-         6. OPTION C: INTERACTIVE SPOTLIGHT PHILOSOPHY BAR
+         5. OPTION C: INTERACTIVE SPOTLIGHT PHILOSOPHY BAR
          ------------------------------------------------------------------- */
       var philStage = document.getElementById('philosophy-stage');
       var philGrid = document.getElementById('philosophy-grid');
