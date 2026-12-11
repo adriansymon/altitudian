@@ -342,7 +342,43 @@ dialog{width:min(660px,94vw);border-radius:18px;font-size:13px}
 .map-bottom .map-caption{height:30px}
 .map-bottom .route-color-label select{max-height:22px}
 @media(max-width:760px){.map-bottom .map-caption{height:27px}.map-bottom .route-color-label select{max-height:20px}}
-</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('altitudian-glass-theme')||localStorage.getItem('altitudian_theme')||'light'}catch{}</script></head><body>
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('altitudian-glass-theme')||localStorage.getItem('altitudian_theme')||'light'}catch{}</script><style>
+/* Shared Altitudian suite header — Waypoints dimensions */
+:root{--header:58px}
+.topbar{height:var(--header)}
+.topbar .head-inner{width:min(1600px,calc(100% - 88px));gap:10px}
+.topbar .brand,.topbar .product strong{font:700 clamp(18px,1.8vw,22px)/1 Comfortaa,Inter,system-ui,sans-serif;letter-spacing:-.04em}
+.topbar .brand{gap:9px}
+.topbar .brand-logo{width:34px;height:24px;flex:none}
+.topbar .brand-divider{height:21px;width:1px;flex:none;display:block}
+.topbar .header-tools{gap:8px;margin-left:auto}
+.topbar .header-tools .btn,.topbar .header-tools .btn.icon,.topbar .header-tools #add{height:35px;min-height:35px;font-size:12px;font-weight:600;gap:7px}
+.topbar .header-tools .btn.icon{width:35px;min-width:35px;padding:0}
+.topbar .header-tools .all-apps{width:auto;min-width:0;padding:0 12px;font-size:12px;font-weight:600}
+.topbar .header-tools .btn i{width:17px;height:17px}
+@media(max-width:1050px){.topbar .head-inner{width:calc(100% - 52px)}}
+@media(min-width:761px){.topbar .brand span,.topbar .header-tools .all-apps span{display:inline}}
+@media(max-width:760px){
+  :root{--header:54px}
+  .topbar .head-inner{width:calc(100% - 28px);gap:7px}
+  .topbar .brand,.topbar .product strong{font-size:17px}
+  .topbar .brand-logo{width:31px;height:23px}
+  .topbar .header-tools{gap:5px}
+  .topbar .header-tools .btn,.topbar .header-tools .btn.icon,.topbar .header-tools #add,.topbar .header-tools .all-apps{width:33px;min-width:33px;height:33px;min-height:33px;padding:0}
+  .topbar .header-tools .all-apps span{display:none}
+}
+@media(max-width:530px){
+  .topbar .head-inner{width:calc(100% - 18px)}
+  .topbar .brand span{display:none}
+  .topbar .header-tools{gap:4px}
+}
+@media(max-width:350px){
+  .topbar .brand-logo{width:29px}
+  .topbar .product strong{font-size:15px}
+  .topbar .header-tools .btn,.topbar .header-tools .btn.icon,.topbar .header-tools #add,.topbar .header-tools .all-apps{width:30px;min-width:30px;height:30px;min-height:30px}
+}
+</style>
+</head><body>
 <header class="topbar"><div class="head-inner"><a class="brand" href="./index.html" aria-label="Altitudian home"><svg viewBox="0 0 240 130" class="brand-logo" aria-hidden="true"><path fill="#192d40" d="M 18 86 C 72 68, 114 14, 152 14 C 184 14, 200 50, 224 72 C 198 58, 180 30, 152 30 C 118 30, 76 76, 18 86 Z"/><path fill="#8398ab" d="M 10 102 C 68 88, 118 42, 156 42 C 184 42, 202 72, 222 90 C 198 78, 180 56, 156 56 C 122 56, 72 96, 10 102 Z"/><path fill="#192d40" d="M 52 108 C 98 100, 126 70, 158 70 C 184 70, 204 92, 226 106 C 202 98, 182 84, 158 84 C 128 84, 100 106, 52 108 Z"/></svg><span>Altitudian</span></a><span class="brand-divider"></span><div class="product"><strong>Wayfinder</strong></div><div class="header-tools"><button class="btn icon" id="add" title="Add trail" aria-label="Add trail"><i data-icon="plus"></i></button><button class="btn icon" id="import" title="Import route" aria-label="Import route"><i data-icon="upload"></i></button><button class="btn icon" id="backup" title="Backup & restore" aria-label="Backup and restore"><i data-icon="database"></i></button><a class="btn all-apps" href="./index.html#apps" title="All Altitudian applications"><i data-icon="back"></i><span>All Apps</span></a><button class="btn icon" id="theme" aria-label="Toggle color theme" title="Toggle color theme"><i data-icon="moon"></i></button></div></div></header>
 <main id="workspace">
 <aside id="sidebar" aria-label="Trail directory">
